@@ -22,7 +22,7 @@ const INBOX = '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" strok
 
 // ---------------- traductions ----------------
 const T = {
-en: { sAdmin: 'ADMIN', users: 'Employees', signIn: 'Sign in', username: 'Username', password: 'Password', fullName: 'Full name', authH: 'Every call, <em>one console</em>.', authP: 'Calls, customers, tickets and complaints for every agent, with quality measured on every call.', authFt: 'Demo build — not the company production system.', tagSmall: 'AGENT CONSOLE · DEMO', setupNote: 'First use: create the administrator account. You will add employees after signing in.', createAdmin: 'Create administrator', demoLogin: 'Demo mode: accounts are kept in this browser only. Do not use real company passwords.', badLogin: 'Wrong username or password.', locked: 'Too many attempts. Try again in 15 minutes.', role: 'Role', admin: 'Administrator', supervisor: 'Supervisor', agentR: 'Agent', ext: 'Extension', extPass: 'Extension password', active: 'Active', disabled: 'Disabled', lastLogin: 'Last login', newUser: 'New employee', pwKeep: 'New password (leave empty to keep)', pwShort: 'Password must have at least 6 characters.', userTaken: 'This username is already used.', userBad: 'Username: 3 to 40 letters, digits, dot, dash or @.', usLead: 'Accounts of the employees who use this console. Each agent sees only their own calls, breaks and evaluations; supervisors and administrators see everyone.', myPw: 'Change my password', curPw: 'Current password', newPw: 'New password', wrongCur: 'The current password is wrong.', logoutT: 'Log out', selfErr: 'You cannot disable or delete your own account.', sWork: 'WORK', sDesign: 'DESIGN', sInsight: 'INSIGHT', workspace: 'Workspace', customers: 'Customers', tickets: 'Tickets', complaints: 'Complaints', kb: 'Knowledge base', quality: 'Quality', agent: 'Agent', AGENT: 'AGENT',
+en: { dbMissing: 'The database is not ready yet: run the SQL script in Supabase (SQL Editor), then reload this page.', sAdmin: 'ADMIN', users: 'Employees', signIn: 'Sign in', username: 'Username', password: 'Password', fullName: 'Full name', authH: 'Every call, <em>one console</em>.', authP: 'Calls, customers, tickets and complaints for every agent, with quality measured on every call.', authFt: 'Demo build — not the company production system.', tagSmall: 'AGENT CONSOLE · DEMO', setupNote: 'First use: create the administrator account. You will add employees after signing in.', createAdmin: 'Create administrator', demoLogin: 'Demo mode: accounts are kept in this browser only. Do not use real company passwords.', badLogin: 'Wrong username or password.', locked: 'Too many attempts. Try again in 15 minutes.', role: 'Role', admin: 'Administrator', supervisor: 'Supervisor', agentR: 'Agent', ext: 'Extension', extPass: 'Extension password', active: 'Active', disabled: 'Disabled', lastLogin: 'Last login', newUser: 'New employee', pwKeep: 'New password (leave empty to keep)', pwShort: 'Password must have at least 6 characters.', userTaken: 'This username is already used.', userBad: 'Username: 3 to 40 letters, digits, dot, dash or @.', usLead: 'Accounts of the employees who use this console. Each agent sees only their own calls, breaks and evaluations; supervisors and administrators see everyone.', myPw: 'Change my password', curPw: 'Current password', newPw: 'New password', wrongCur: 'The current password is wrong.', logoutT: 'Log out', selfErr: 'You cannot disable or delete your own account.', sWork: 'WORK', sDesign: 'DESIGN', sInsight: 'INSIGHT', workspace: 'Workspace', customers: 'Customers', tickets: 'Tickets', complaints: 'Complaints', kb: 'Knowledge base', quality: 'Quality', agent: 'Agent', AGENT: 'AGENT',
   spOff: 'Softphone not connected', spMsg: 'Calls will not ring in this browser until it reconnects. · Registering again', spNone: 'No SIP account is set yet. Open Audio settings to add it, or use “Test incoming call”.', spWait: 'Softphone connecting…', spOk: 'Softphone connected', spOkMsg: 'Calls to {did} will ring in this browser when you are Available.', spFail: 'Registration failed: {r}',
   recon: 'Reconnect', audio: 'Audio settings', today: 'Today', handled: 'Handled', missed: 'Missed', avg: 'Avg talk', newCall: 'New call', call: 'Call', active: 'Active', preview: 'Preview dialing', history: 'History', breaks: 'My breaks today', recent: 'My recent calls', dial: 'Dial',
   noAct: 'No active interactions. Set yourself Available to receive calls and chats.', onCall: 'On a call', ringing: 'Incoming call', dialing: 'Calling…', answer: 'Answer', decline: 'Decline', hangup: 'End call', mute: 'Mute', unmute: 'Unmute', hold: 'Hold', resume: 'Resume', notes: 'Call notes…', gotAns: 'Answered', noAns: 'No answer', telNote: 'No softphone: the call opens your phone dialer. Mark how it ended.', test: 'test', unknown: 'Unknown caller',
@@ -33,7 +33,7 @@ en: { sAdmin: 'ADMIN', users: 'Employees', signIn: 'Sign in', username: 'Usernam
   kbLead: 'Articles used by agents and by suggested replies.', ask: 'Ask a question to test the search', newArt: 'New article', title: 'Title', lang: 'Language', body: 'Text',
   qaLead: 'Each call receives an automated score against the scorecard. Low or critical results are queued for a QA analyst; agents acknowledge their feedback.', evals: 'Evaluations', crit: 'Critical failures', ack: 'Acknowledged', by: 'By', score: 'Score', critical: 'Critical', acknowledge: 'Acknowledge', callCol: 'Call',
   save: 'Save', cancel: 'Cancel', del: 'Delete', edit: 'Edit', close: 'Close', sipTitle: 'Softphone & audio', wss: 'WebSocket server (WSS)', domain: 'SIP domain', sipUser: 'Extension / user', sipPass: 'Password', display: 'Display name', did: 'Test number (DID)', mic: 'Microphone', testIn: 'Test incoming call', testFrom: 'Caller number for the test', sipNote: 'These come from the company (Asterisk/FreeSWITCH administrator). Without them, use the test call to try the whole flow.', demo: 'Demo mode: data is kept in this browser only.', saved: 'Saved', confirmDel: 'Delete this item?', yes: 'Yes, delete', autoTicket: 'Missed call from {n}', noMic: 'Microphone access was refused.' },
-fr: { sAdmin: 'ADMINISTRATION', users: 'Employés', signIn: 'Connexion', username: 'Nom d\'utilisateur', password: 'Mot de passe', fullName: 'Nom complet', authH: 'Chaque appel, <em>une seule console</em>.', authP: 'Appels, clients, tickets et réclamations pour chaque agent, avec la qualité mesurée sur chaque appel.', authFt: 'Version de démonstration — ce n\'est pas le système de production de la société.', tagSmall: 'CONSOLE AGENT · DÉMO', setupNote: 'Première utilisation : créez le compte administrateur. Vous ajouterez les employés après la connexion.', createAdmin: 'Créer l\'administrateur', demoLogin: 'Mode démo : les comptes restent dans ce navigateur. N\'utilisez pas de vrais mots de passe de la société.', badLogin: 'Nom d\'utilisateur ou mot de passe incorrect.', locked: 'Trop de tentatives. Réessayez dans 15 minutes.', role: 'Rôle', admin: 'Administrateur', supervisor: 'Superviseur', agentR: 'Agent', ext: 'Extension', extPass: 'Mot de passe de l\'extension', active: 'Actif', disabled: 'Désactivé', lastLogin: 'Dernière connexion', newUser: 'Nouvel employé', pwKeep: 'Nouveau mot de passe (vide = inchangé)', pwShort: 'Le mot de passe doit avoir au moins 6 caractères.', userTaken: 'Ce nom d\'utilisateur est déjà pris.', userBad: 'Nom d\'utilisateur : 3 à 40 lettres, chiffres, point, tiret ou @.', usLead: 'Comptes des employés qui utilisent la console. Chaque agent ne voit que ses appels, pauses et évaluations ; superviseurs et administrateurs voient tout.', myPw: 'Changer mon mot de passe', curPw: 'Mot de passe actuel', newPw: 'Nouveau mot de passe', wrongCur: 'Le mot de passe actuel est incorrect.', logoutT: 'Déconnexion', selfErr: 'Vous ne pouvez pas désactiver ou supprimer votre propre compte.', sWork: 'TRAVAIL', sDesign: 'CONCEPTION', sInsight: 'ANALYSE', workspace: 'Espace de travail', customers: 'Clients', tickets: 'Tickets', complaints: 'Réclamations', kb: 'Base de connaissances', quality: 'Qualité', agent: 'Agent', AGENT: 'AGENT',
+fr: { dbMissing: 'La base n\'est pas encore prête : lancez le script SQL dans Supabase (SQL Editor), puis rechargez la page.', sAdmin: 'ADMINISTRATION', users: 'Employés', signIn: 'Connexion', username: 'Nom d\'utilisateur', password: 'Mot de passe', fullName: 'Nom complet', authH: 'Chaque appel, <em>une seule console</em>.', authP: 'Appels, clients, tickets et réclamations pour chaque agent, avec la qualité mesurée sur chaque appel.', authFt: 'Version de démonstration — ce n\'est pas le système de production de la société.', tagSmall: 'CONSOLE AGENT · DÉMO', setupNote: 'Première utilisation : créez le compte administrateur. Vous ajouterez les employés après la connexion.', createAdmin: 'Créer l\'administrateur', demoLogin: 'Mode démo : les comptes restent dans ce navigateur. N\'utilisez pas de vrais mots de passe de la société.', badLogin: 'Nom d\'utilisateur ou mot de passe incorrect.', locked: 'Trop de tentatives. Réessayez dans 15 minutes.', role: 'Rôle', admin: 'Administrateur', supervisor: 'Superviseur', agentR: 'Agent', ext: 'Extension', extPass: 'Mot de passe de l\'extension', active: 'Actif', disabled: 'Désactivé', lastLogin: 'Dernière connexion', newUser: 'Nouvel employé', pwKeep: 'Nouveau mot de passe (vide = inchangé)', pwShort: 'Le mot de passe doit avoir au moins 6 caractères.', userTaken: 'Ce nom d\'utilisateur est déjà pris.', userBad: 'Nom d\'utilisateur : 3 à 40 lettres, chiffres, point, tiret ou @.', usLead: 'Comptes des employés qui utilisent la console. Chaque agent ne voit que ses appels, pauses et évaluations ; superviseurs et administrateurs voient tout.', myPw: 'Changer mon mot de passe', curPw: 'Mot de passe actuel', newPw: 'Nouveau mot de passe', wrongCur: 'Le mot de passe actuel est incorrect.', logoutT: 'Déconnexion', selfErr: 'Vous ne pouvez pas désactiver ou supprimer votre propre compte.', sWork: 'TRAVAIL', sDesign: 'CONCEPTION', sInsight: 'ANALYSE', workspace: 'Espace de travail', customers: 'Clients', tickets: 'Tickets', complaints: 'Réclamations', kb: 'Base de connaissances', quality: 'Qualité', agent: 'Agent', AGENT: 'AGENT',
   spOff: 'Softphone non connecté', spMsg: 'Les appels ne sonneront pas dans ce navigateur jusqu\'à la reconnexion. · Nouvel enregistrement', spNone: 'Aucun compte SIP n\'est encore saisi. Ouvrez Paramètres audio, ou utilisez « Tester un appel entrant ».', spWait: 'Connexion du softphone…', spOk: 'Softphone connecté', spOkMsg: 'Les appels vers le {did} sonneront ici quand vous êtes Disponible.', spFail: 'Échec d\'enregistrement : {r}',
   recon: 'Reconnecter', audio: 'Paramètres audio', today: 'Aujourd\'hui', handled: 'Traités', missed: 'Manqués', avg: 'Durée moy.', newCall: 'Nouvel appel', call: 'Appeler', active: 'Actifs', preview: 'Numérotation en aperçu', history: 'Historique', breaks: 'Mes pauses du jour', recent: 'Mes appels récents', dial: 'Composer',
   noAct: 'Aucune interaction active. Passez en Disponible pour recevoir appels et chats.', onCall: 'En appel', ringing: 'Appel entrant', dialing: 'Appel en cours…', answer: 'Répondre', decline: 'Refuser', hangup: 'Raccrocher', mute: 'Muet', unmute: 'Micro', hold: 'Attente', resume: 'Reprendre', notes: 'Notes d\'appel…', gotAns: 'Répondu', noAns: 'Sans réponse', telNote: 'Pas de softphone : l\'appel ouvre le composeur du téléphone. Indiquez comment il s\'est terminé.', test: 'test', unknown: 'Appelant inconnu',
@@ -44,7 +44,7 @@ fr: { sAdmin: 'ADMINISTRATION', users: 'Employés', signIn: 'Connexion', usernam
   kbLead: 'Articles utilisés par les agents et par les réponses suggérées.', ask: 'Posez une question pour tester la recherche', newArt: 'Nouvel article', title: 'Titre', lang: 'Langue', body: 'Texte',
   qaLead: 'Chaque appel reçoit une note automatique selon la grille. Les résultats faibles ou critiques vont à un analyste qualité ; les agents prennent connaissance du retour.', evals: 'Évaluations', crit: 'Échecs critiques', ack: 'Pris en compte', by: 'Par', score: 'Note', critical: 'Critique', acknowledge: 'Prendre en compte', callCol: 'Appel',
   save: 'Enregistrer', cancel: 'Annuler', del: 'Supprimer', edit: 'Modifier', close: 'Fermer', sipTitle: 'Softphone et audio', wss: 'Serveur WebSocket (WSS)', domain: 'Domaine SIP', sipUser: 'Extension / utilisateur', sipPass: 'Mot de passe', display: 'Nom affiché', did: 'Numéro de test (SDA)', mic: 'Microphone', testIn: 'Tester un appel entrant', testFrom: 'Numéro appelant pour le test', sipNote: 'Ces valeurs viennent de la société (administrateur Asterisk/FreeSWITCH). Sans elles, utilisez l\'appel de test pour essayer tout le parcours.', demo: 'Mode démo : les données restent dans ce navigateur.', saved: 'Enregistré', confirmDel: 'Supprimer cet élément ?', yes: 'Oui, supprimer', autoTicket: 'Appel manqué du {n}', noMic: 'L\'accès au microphone a été refusé.' },
-ar: { sAdmin: 'الإدارة', users: 'الموظفون', signIn: 'تسجيل الدخول', username: 'اسم المستخدم', password: 'كلمة المرور', fullName: 'الاسم الكامل', authH: 'كل مكالمة، <em>في شاشة واحدة</em>.', authP: 'المكالمات والعملاء والتذاكر والشكاوى لكل موظف، مع قياس الجودة في كل مكالمة.', authFt: 'نسخة تجريبية — ليست نظام الشركة الرسمي.', tagSmall: 'واجهة الموظف · تجريبية', setupNote: 'أول استعمال: أنشئ حساب المدير، ثم تضيف الموظفين بعد الدخول.', createAdmin: 'إنشاء حساب المدير', demoLogin: 'وضع تجريبي: الحسابات محفوظة في هذا المتصفح فقط. لا تستعمل كلمات مرور الشركة الحقيقية.', badLogin: 'اسم المستخدم أو كلمة المرور غير صحيحة.', locked: 'محاولات كثيرة. حاول بعد 15 دقيقة.', role: 'الدور', admin: 'مدير', supervisor: 'مشرف', agentR: 'موظف', ext: 'الرقم الداخلي', extPass: 'كلمة مرور الرقم الداخلي', active: 'نشط', disabled: 'معطّل', lastLogin: 'آخر دخول', newUser: 'موظف جديد', pwKeep: 'كلمة مرور جديدة (اتركها فارغة للإبقاء)', pwShort: 'كلمة المرور 6 أحرف على الأقل.', userTaken: 'اسم المستخدم مستعمل.', userBad: 'اسم المستخدم: من 3 إلى 40 حرفًا لاتينيًا أو رقمًا أو نقطة أو شرطة أو @.', usLead: 'حسابات الموظفين الذين يستعملون الواجهة. كل موظف يرى مكالماته واستراحاته وتقييماته فقط، والمشرف والمدير يريان الجميع.', myPw: 'تغيير كلمة المرور', curPw: 'كلمة المرور الحالية', newPw: 'كلمة المرور الجديدة', wrongCur: 'كلمة المرور الحالية غير صحيحة.', logoutT: 'تسجيل الخروج', selfErr: 'لا يمكنك تعطيل حسابك أو حذفه.', sWork: 'العمل', sDesign: 'التصميم', sInsight: 'التحليل', workspace: 'مساحة العمل', customers: 'العملاء', tickets: 'التذاكر', complaints: 'الشكاوى', kb: 'قاعدة المعرفة', quality: 'الجودة', agent: 'موظف', AGENT: 'موظف',
+ar: { dbMissing: 'قاعدة البيانات غير جاهزة بعد: شغّل نص SQL في Supabase ‏(SQL Editor) ثم أعد تحميل الصفحة.', sAdmin: 'الإدارة', users: 'الموظفون', signIn: 'تسجيل الدخول', username: 'اسم المستخدم', password: 'كلمة المرور', fullName: 'الاسم الكامل', authH: 'كل مكالمة، <em>في شاشة واحدة</em>.', authP: 'المكالمات والعملاء والتذاكر والشكاوى لكل موظف، مع قياس الجودة في كل مكالمة.', authFt: 'نسخة تجريبية — ليست نظام الشركة الرسمي.', tagSmall: 'واجهة الموظف · تجريبية', setupNote: 'أول استعمال: أنشئ حساب المدير، ثم تضيف الموظفين بعد الدخول.', createAdmin: 'إنشاء حساب المدير', demoLogin: 'وضع تجريبي: الحسابات محفوظة في هذا المتصفح فقط. لا تستعمل كلمات مرور الشركة الحقيقية.', badLogin: 'اسم المستخدم أو كلمة المرور غير صحيحة.', locked: 'محاولات كثيرة. حاول بعد 15 دقيقة.', role: 'الدور', admin: 'مدير', supervisor: 'مشرف', agentR: 'موظف', ext: 'الرقم الداخلي', extPass: 'كلمة مرور الرقم الداخلي', active: 'نشط', disabled: 'معطّل', lastLogin: 'آخر دخول', newUser: 'موظف جديد', pwKeep: 'كلمة مرور جديدة (اتركها فارغة للإبقاء)', pwShort: 'كلمة المرور 6 أحرف على الأقل.', userTaken: 'اسم المستخدم مستعمل.', userBad: 'اسم المستخدم: من 3 إلى 40 حرفًا لاتينيًا أو رقمًا أو نقطة أو شرطة أو @.', usLead: 'حسابات الموظفين الذين يستعملون الواجهة. كل موظف يرى مكالماته واستراحاته وتقييماته فقط، والمشرف والمدير يريان الجميع.', myPw: 'تغيير كلمة المرور', curPw: 'كلمة المرور الحالية', newPw: 'كلمة المرور الجديدة', wrongCur: 'كلمة المرور الحالية غير صحيحة.', logoutT: 'تسجيل الخروج', selfErr: 'لا يمكنك تعطيل حسابك أو حذفه.', sWork: 'العمل', sDesign: 'التصميم', sInsight: 'التحليل', workspace: 'مساحة العمل', customers: 'العملاء', tickets: 'التذاكر', complaints: 'الشكاوى', kb: 'قاعدة المعرفة', quality: 'الجودة', agent: 'موظف', AGENT: 'موظف',
   spOff: 'الهاتف البرمجي غير متصل', spMsg: 'لن ترن المكالمات في هذا المتصفح حتى يُعاد الاتصال. · جارٍ التسجيل مجددًا', spNone: 'لم يُدخل حساب SIP بعد. افتح إعدادات الصوت لإضافته، أو استعمل «تجربة مكالمة واردة».', spWait: 'جارٍ اتصال الهاتف البرمجي…', spOk: 'الهاتف البرمجي متصل', spOkMsg: 'المكالمات إلى {did} سترن هنا عندما تكون متاحًا.', spFail: 'فشل التسجيل: {r}',
   recon: 'إعادة الاتصال', audio: 'إعدادات الصوت', today: 'اليوم', handled: 'المعالَجة', missed: 'الفائتة', avg: 'متوسط المدة', newCall: 'مكالمة جديدة', call: 'اتصال', active: 'النشطة', preview: 'الاتصال المسبق', history: 'السجل', breaks: 'استراحاتي اليوم', recent: 'مكالماتي الأخيرة', dial: 'اتصال',
   noAct: 'لا توجد تفاعلات نشطة. اجعل حالتك متاحًا لاستقبال المكالمات والمحادثات.', onCall: 'في مكالمة', ringing: 'مكالمة واردة', dialing: 'جارٍ الاتصال…', answer: 'رد', decline: 'رفض', hangup: 'إنهاء المكالمة', mute: 'كتم', unmute: 'إلغاء الكتم', hold: 'انتظار', resume: 'استئناف', notes: 'ملاحظات المكالمة…', gotAns: 'تم الرد', noAns: 'لم يتم الرد', telNote: 'لا يوجد هاتف برمجي: المكالمة تفتح لوحة الاتصال في هاتفك. حدّد كيف انتهت.', test: 'تجربة', unknown: 'متصل غير معروف',
@@ -187,6 +187,127 @@ const LocalApi = {
   async remove(tb, id) { const db = this.load(); db[tb] = db[tb].filter(x => x.id !== id); this.persist(); return { ok: true }; },
   async simulate(from) { onIncoming({ from, simulated: true }); return { ok: true }; }
 };
+
+// ---------------- mode « cloud » : Supabase (comptes et données partagés entre appareils) ----------------
+const SUPA = { url: window.__SUPA_URL || 'https://kjslowxlhibntvbwojst.supabase.co', key: 'sb_publishable_i33QyipBp9G73hxLE1ACdw_4wGNDJWA', domain: 'ipcc-agent.app' };
+const SK = 'ipcc-supa-session-v1';
+const toEmail = u => String(u).trim().toLowerCase() + '@' + SUPA.domain;
+const supaErr = (j, status) => {
+  const m = (j && (j.message || j.msg || j.error_description || j.error || j.hint)) || String(status);
+  const code = /already_setup/.test(m) ? 'already_setup' : /username_taken|already registered|already been registered|duplicate key/.test(m) ? 'username_taken' : /password_short|weak|at least 6/i.test(m) ? 'password_short' : /self/.test(m) ? 'self' : /Invalid login|invalid_grant|invalid_credentials/i.test(m) ? 'invalid' : /admin_only/.test(m) ? 'admin_only' : '';
+  const e = new Error(m); e.code = code; e.status = status; return e;
+};
+const SupaApi = {
+  mode: 'cloud',
+  sess: null,
+  loadSess() { if (!this.sess) { try { this.sess = JSON.parse(localStorage.getItem(SK) || 'null'); } catch (e) {} } return this.sess; },
+  saveSess(s) { this.sess = s; try { s ? localStorage.setItem(SK, JSON.stringify(s)) : localStorage.removeItem(SK); } catch (e) {} },
+  async auth(path, body, token) {
+    const r = await fetch(SUPA.url + '/auth/v1/' + path, { method: 'POST', headers: { apikey: SUPA.key, 'Content-Type': 'application/json', ...(token ? { Authorization: 'Bearer ' + token } : {}) }, body: JSON.stringify(body || {}) });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) throw supaErr(j, r.status);
+    return j;
+  },
+  keep(j) { this.saveSess({ access_token: j.access_token, refresh_token: j.refresh_token, expires_at: Date.now() + (j.expires_in || 3600) * 1000, uid: j.user?.id }); },
+  async token() {
+    const s = this.loadSess();
+    if (!s) { const e = new Error('login'); e.status = 401; throw e; }
+    if (Date.now() > s.expires_at - 60e3) {
+      try { this.keep(await this.auth('token?grant_type=refresh_token', { refresh_token: s.refresh_token })); }
+      catch (e) { this.saveSess(null); e.status = 401; throw e; }
+    }
+    return this.sess.access_token;
+  },
+  async rest(method, path, body, extra) {
+    const tk = await this.token();
+    const r = await fetch(SUPA.url + '/rest/v1/' + path, { method, headers: { apikey: SUPA.key, Authorization: 'Bearer ' + tk, 'Content-Type': 'application/json', Prefer: 'return=representation', ...extra }, body: body === undefined ? undefined : JSON.stringify(body) });
+    const txt = await r.text(); let j = null; try { j = txt ? JSON.parse(txt) : null; } catch (e) {}
+    if (r.status === 401) { this.saveSess(null); showLogin(); }
+    if (!r.ok) throw supaErr(j, r.status);
+    return j;
+  },
+  rpc(fn, args) { return this.rest('POST', 'rpc/' + fn, args || {}); },
+  clean(tb, b) { const o = { ...b }; delete o.id; delete o.created_at; if (PERSONAL.has(tb)) { delete o.agent_id; } for (const k in o) if (o[k] === '') o[k] = null; return o; },
+  async list(tb) { return (await this.rest('GET', tb + '?select=*&order=id.desc&limit=2000')) || []; },
+  async create(tb, b) { const r = await this.rest('POST', tb, this.clean(tb, b)); return r && r[0]; },
+  async update(tb, id, b) { const r = await this.rest('PATCH', tb + '?id=eq.' + id, this.clean(tb, b)); return r && r[0]; },
+  async remove(tb, id) { await this.rest('DELETE', tb + '?id=eq.' + id, undefined, { Prefer: 'return=minimal' }); return { ok: true }; },
+  seen: new Set(), lastIn: null, pollT: null,
+  async simulate(from) {
+    const r = await this.rest('POST', 'incoming', { from_number: from });
+    if (r && r[0]) { this.seen.add(r[0].id); onIncoming({ from, simulated: true }); }
+    return { ok: true };
+  },
+  startPolling() {
+    clearInterval(this.pollT);
+    this.lastIn = new Date(Date.now() - 5000).toISOString();
+    let n = 0;
+    this.pollT = setInterval(async () => {
+      if (!ME) return;
+      try {
+        const rows = await this.rest('GET', 'incoming?select=*&created_at=gt.' + encodeURIComponent(this.lastIn) + '&order=id.asc&limit=20');
+        for (const r of rows || []) { this.lastIn = r.created_at; if (this.seen.has(r.id)) continue; this.seen.add(r.id); onIncoming({ from: r.from_number, simulated: true }); }
+        if (++n % 5 === 0 && !CALL && !$('modal').innerHTML) loadAll();   // données des autres appareils toutes les 15 s
+      } catch (e) {}
+    }, 3000);
+  },
+  stopPolling() { clearInterval(this.pollT); },
+  async needsSetup() {
+    const r = await fetch(SUPA.url + '/rest/v1/rpc/needs_setup', { method: 'POST', headers: { apikey: SUPA.key, 'Content-Type': 'application/json' }, body: '{}' });
+    this.dbMissing = r.status === 404;
+    return r.ok ? !!(await r.json()) : false;
+  },
+  async setup(b) {
+    checkUser(b, true);
+    const j = await this.auth('signup', { email: toEmail(b.username), password: b.password });
+    if (!j.access_token) throw supaErr({ message: 'Confirm email' }, 400);
+    this.keep(j);
+    await this.rpc('bootstrap_admin', { p_username: b.username.trim(), p_name: b.name.trim() });
+    return this.me();
+  },
+  async login(username, password) {
+    const j = await this.auth('token?grant_type=password', { email: toEmail(username), password });
+    this.keep(j);
+    try { await this.me(); } catch (e) { this.saveSess(null); const x = new Error('invalid'); x.code = 'invalid'; throw x; }
+    this.rpc('touch_login').catch(() => {});
+    return this.me();
+  },
+  async logout() { this.stopPolling(); try { await this.auth('logout', {}, this.sess?.access_token); } catch (e) {} this.saveSess(null); return { ok: true }; },
+  pub: u => u && ({ id: u.id, username: u.username, name: u.name, role: u.role, active: u.active ? 1 : 0, sip_user: u.sip_user, has_sip_password: !!u.sip_password, last_login: u.last_login, created_at: u.created_at }),
+  async me() {
+    await this.token();
+    const r = await this.rest('GET', 'profiles?select=*&id=eq.' + this.sess.uid);
+    if (!r || !r[0] || !r[0].active) { const e = new Error('login'); e.status = 401; throw e; }
+    return this.pub(r[0]);
+  },
+  async changePw(current, password) {
+    if (!password || password.length < 6) { const e = new Error('password_short'); e.code = 'password_short'; throw e; }
+    try { await this.auth('token?grant_type=password', { email: toEmail(ME.username), password: current }); } catch (e) { const x = new Error('current'); x.code = 'current'; throw x; }
+    const tk = await this.token();
+    const r = await fetch(SUPA.url + '/auth/v1/user', { method: 'PUT', headers: { apikey: SUPA.key, Authorization: 'Bearer ' + tk, 'Content-Type': 'application/json' }, body: JSON.stringify({ password }) });
+    if (!r.ok) throw supaErr(await r.json().catch(() => ({})), r.status);
+    return ME;
+  },
+  users: {
+    async list() { return ((await SupaApi.rest('GET', 'profiles?select=*&order=created_at.asc')) || []).map(SupaApi.pub); },
+    async save(id, b) {
+      await SupaApi.rpc('admin_save_user', { p_id: id, p_username: b.username.trim(), p_name: b.name.trim(), p_role: b.role || 'agent', p_active: b.active !== 0, p_sip_user: b.sip_user || '', p_sip_password: b.sip_password || '', p_password: b.password || '', p_email_domain: SUPA.domain });
+    },
+    async create(b) {
+      checkUser(b, true);
+      const all = await this.list();
+      if (all.some(u => u.username === b.username.trim().toLowerCase())) { const e = new Error('username_taken'); e.code = 'username_taken'; throw e; }
+      const j = await SupaApi.auth('signup', { email: toEmail(b.username), password: b.password });   // la session de l'admin n'est pas remplacée
+      const id = j.user?.id || j.id;
+      if (!id) throw supaErr(j, 400);
+      await this.save(id, { ...b, password: '' });
+      return { id };
+    },
+    async update(id, b) { checkUser(b, false); const cur = (await this.list()).find(u => u.id === id); await this.save(id, { ...cur, ...b }); return { id }; },
+    async remove(id) { await SupaApi.rpc('admin_delete_user', { p_id: id }); return { ok: true }; }
+  }
+};
+
 function checkUser(b, isNew) {
   const bad = c => { const e = new Error(c); e.code = c; throw e; };
   if (b.username !== undefined && !/^[A-Za-z0-9._@-]{3,40}$/.test(String(b.username).trim())) bad('username');
@@ -214,7 +335,7 @@ const agentName = () => ME?.name || '';
 const STC = { off: '#9a8b83', av: '#1f9d55', br: '#f2a31b', tech: '#d64545' };
 const STK = { off: 'offline', av: 'available', br: 'break', tech: 'tech' };
 async function setStatus(v) {
-  const now = nowIso(), open = D.breaks.find(b => !b.ended_at);
+  const now = nowIso(), open = D.breaks.find(b => !b.ended_at && (!ME || b.agent === ME.name));
   if (open) await API.update('breaks', open.id, { ended_at: now });
   if (v === 'br' || v === 'tech') await API.create('breaks', { kind: v === 'tech' ? 'tech' : 'break', started_at: now, agent: agentName() });
   P.status = v; savePrefs();
@@ -432,7 +553,8 @@ function renderProfile() {
   $('pDot').style.background = STC[P.status]; $('pTxt').textContent = t(STK[P.status]);
 }
 function renderWorkspace() {
-  const cs = D.calls.filter(c => isToday(c.created_at)), a = cs.filter(c => c.status === 'answered');
+  const mine = x => !ME || x.agent === ME.name;
+  const cs = D.calls.filter(c => isToday(c.created_at) && mine(c)), a = cs.filter(c => c.status === 'answered');
   const avg = mmss(a.length ? a.reduce((s, c) => s + (c.duration || 0), 0) / a.length : 0);
   $('h1').textContent = $('h2').textContent = a.length;
   $('m1').textContent = $('m2').textContent = cs.filter(c => c.status === 'missed').length;
@@ -442,7 +564,7 @@ function renderWorkspace() {
   const lbl = c => c.status === 'answered' ? t('answered') : t('missedS');
   $('hist').innerHTML = cs.length ? cs.slice(0, 50).map(c => `<li>${PH}<div><span class="n">${esc(c.number || '—')}</span><small>${lbl(c)} · <span class="n">${hm(c.created_at)}</span></small></div></li>`).join('') : `<li class="empty" style="display:block">${t('none')}</li>`;
   $('recent').innerHTML = cs.length ? cs.slice(0, 5).map(c => `<div class="rc">${PH}<span class="n">${esc(c.number || '—')}</span><span class="r">${lbl(c)} <span class="n">${hm(c.created_at)}</span></span></div>`).join('') : `<div class="empty">${t('none')}</div>`;
-  const bs = D.breaks.filter(b => isToday(b.started_at)).sort((x, y) => x.id - y.id), now = Date.now();
+  const bs = D.breaks.filter(b => isToday(b.started_at) && mine(b)).sort((x, y) => x.id - y.id), now = Date.now();
   $('brT').textContent = hms(bs.reduce((s, b) => s + ((b.ended_at ? new Date(b.ended_at) : now) - new Date(b.started_at)) / 1000, 0)) + ' / 02:00:00';
   $('brk').innerHTML = bs.length ? bs.map(b => `<tr><td>${t(b.kind === 'tech' ? 'tech' : 'break')}</td><td class="r n">${hm(b.started_at)}</td><td class="r n">${b.ended_at ? mmss((new Date(b.ended_at) - new Date(b.started_at)) / 1000) : t('inProg')}</td></tr>`).join('') : `<tr><td class="empty">${t('none')}</td></tr>`;
 }
@@ -668,7 +790,7 @@ document.addEventListener('click', async e => {
   if (b.dataset.edit) { const [tb, id] = b.dataset.edit.split(':'); const row = byId(tb, +id); ({ customers: editCustomer, tickets: editTicket, complaints: editComplaint, kb: editKb })[tb](row); }
   if (b.dataset.res) { const c = byId('complaints', +b.dataset.res); await upd('complaints', c.id, c.status === 'Resolved' ? { status: 'Open', resolved_at: null } : { status: 'Resolved', resolved_at: nowIso() }); }
   if (b.dataset.ack) await upd('quality', +b.dataset.ack, { acknowledged: 1 });
-  if (b.dataset.user) editUser(USERS.find(u => u.id === +b.dataset.user));
+  if (b.dataset.user) editUser(USERS.find(u => String(u.id) === b.dataset.user));
 });
 $('newCall').onclick = openDial; $('dialBtn').onclick = openDial; $('prev').onclick = openDial;
 $('go').onclick = () => placeCall($('dial').value);
@@ -692,7 +814,7 @@ async function showLogin() {
   authLabels();
   $('loginForm').elements.password.autocomplete = SETUP ? 'new-password' : 'current-password';
   $('demoNote').hidden = API.mode !== 'local';
-  $('authErr').textContent = '';
+  $('authErr').textContent = API.dbMissing ? t('dbMissing') : '';
   setTimeout(() => $('loginForm').querySelector(SETUP ? '[name=name]' : '[name=username]').focus(), 50);
 }
 function authLabels() { $('authTitle').textContent = SETUP ? t('createAdmin') : t('signIn'); $('authGo').textContent = SETUP ? t('createAdmin') : t('signIn'); }
@@ -721,6 +843,7 @@ async function enter() {
   i18n();
   show(location.hash.slice(1) || 'workspace');
   await loadAll();
+  if (API.mode === 'cloud') SupaApi.startPolling();
   connectSip();
 }
 $('logout').onclick = async () => {
@@ -730,6 +853,7 @@ $('logout').onclick = async () => {
   showLogin();
 };
 $('meBtn').onclick = changeMyPw;
+$('agName').parentElement.onclick = changeMyPw; $('agName').parentElement.style.cursor = 'pointer';
 
 // ---------------- démarrage ----------------
 (async () => {
@@ -738,7 +862,10 @@ $('meBtn').onclick = changeMyPw;
     if (!r.ok) throw 0;
     const j = await r.json(); if (!j.ok) throw 0;
     API = ServerApi;
-  } catch (e) { API = LocalApi; }
+  } catch (e) {
+    API = LocalApi;
+    if (SUPA.url && SUPA.key) { try { await SupaApi.needsSetup(); API = SupaApi; } catch (x) { /* Supabase injoignable : mode démo local */ } }
+  }
   i18n();
   try { await enter(); } catch (e) { showLogin(); }
 })();
