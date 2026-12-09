@@ -22,7 +22,7 @@ const INBOX = '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" strok
 
 // ---------------- traductions ----------------
 const T = {
-en: { sWork: 'WORK', sDesign: 'DESIGN', sInsight: 'INSIGHT', workspace: 'Workspace', customers: 'Customers', tickets: 'Tickets', complaints: 'Complaints', kb: 'Knowledge base', quality: 'Quality', agent: 'Agent', AGENT: 'AGENT',
+en: { sAdmin: 'ADMIN', users: 'Employees', signIn: 'Sign in', username: 'Username', password: 'Password', fullName: 'Full name', authH: 'Every call, <em>one console</em>.', authP: 'Calls, customers, tickets and complaints for every agent, with quality measured on every call.', authFt: 'Demo build — not the company production system.', tagSmall: 'AGENT CONSOLE · DEMO', setupNote: 'First use: create the administrator account. You will add employees after signing in.', createAdmin: 'Create administrator', demoLogin: 'Demo mode: accounts are kept in this browser only. Do not use real company passwords.', badLogin: 'Wrong username or password.', locked: 'Too many attempts. Try again in 15 minutes.', role: 'Role', admin: 'Administrator', supervisor: 'Supervisor', agentR: 'Agent', ext: 'Extension', extPass: 'Extension password', active: 'Active', disabled: 'Disabled', lastLogin: 'Last login', newUser: 'New employee', pwKeep: 'New password (leave empty to keep)', pwShort: 'Password must have at least 6 characters.', userTaken: 'This username is already used.', userBad: 'Username: 3 to 40 letters, digits, dot, dash or @.', usLead: 'Accounts of the employees who use this console. Each agent sees only their own calls, breaks and evaluations; supervisors and administrators see everyone.', myPw: 'Change my password', curPw: 'Current password', newPw: 'New password', wrongCur: 'The current password is wrong.', logoutT: 'Log out', selfErr: 'You cannot disable or delete your own account.', sWork: 'WORK', sDesign: 'DESIGN', sInsight: 'INSIGHT', workspace: 'Workspace', customers: 'Customers', tickets: 'Tickets', complaints: 'Complaints', kb: 'Knowledge base', quality: 'Quality', agent: 'Agent', AGENT: 'AGENT',
   spOff: 'Softphone not connected', spMsg: 'Calls will not ring in this browser until it reconnects. · Registering again', spNone: 'No SIP account is set yet. Open Audio settings to add it, or use “Test incoming call”.', spWait: 'Softphone connecting…', spOk: 'Softphone connected', spOkMsg: 'Calls to {did} will ring in this browser when you are Available.', spFail: 'Registration failed: {r}',
   recon: 'Reconnect', audio: 'Audio settings', today: 'Today', handled: 'Handled', missed: 'Missed', avg: 'Avg talk', newCall: 'New call', call: 'Call', active: 'Active', preview: 'Preview dialing', history: 'History', breaks: 'My breaks today', recent: 'My recent calls', dial: 'Dial',
   noAct: 'No active interactions. Set yourself Available to receive calls and chats.', onCall: 'On a call', ringing: 'Incoming call', dialing: 'Calling…', answer: 'Answer', decline: 'Decline', hangup: 'End call', mute: 'Mute', unmute: 'Unmute', hold: 'Hold', resume: 'Resume', notes: 'Call notes…', gotAns: 'Answered', noAns: 'No answer', telNote: 'No softphone: the call opens your phone dialer. Mark how it ended.', test: 'test', unknown: 'Unknown caller',
@@ -33,7 +33,7 @@ en: { sWork: 'WORK', sDesign: 'DESIGN', sInsight: 'INSIGHT', workspace: 'Workspa
   kbLead: 'Articles used by agents and by suggested replies.', ask: 'Ask a question to test the search', newArt: 'New article', title: 'Title', lang: 'Language', body: 'Text',
   qaLead: 'Each call receives an automated score against the scorecard. Low or critical results are queued for a QA analyst; agents acknowledge their feedback.', evals: 'Evaluations', crit: 'Critical failures', ack: 'Acknowledged', by: 'By', score: 'Score', critical: 'Critical', acknowledge: 'Acknowledge', callCol: 'Call',
   save: 'Save', cancel: 'Cancel', del: 'Delete', edit: 'Edit', close: 'Close', sipTitle: 'Softphone & audio', wss: 'WebSocket server (WSS)', domain: 'SIP domain', sipUser: 'Extension / user', sipPass: 'Password', display: 'Display name', did: 'Test number (DID)', mic: 'Microphone', testIn: 'Test incoming call', testFrom: 'Caller number for the test', sipNote: 'These come from the company (Asterisk/FreeSWITCH administrator). Without them, use the test call to try the whole flow.', demo: 'Demo mode: data is kept in this browser only.', saved: 'Saved', confirmDel: 'Delete this item?', yes: 'Yes, delete', autoTicket: 'Missed call from {n}', noMic: 'Microphone access was refused.' },
-fr: { sWork: 'TRAVAIL', sDesign: 'CONCEPTION', sInsight: 'ANALYSE', workspace: 'Espace de travail', customers: 'Clients', tickets: 'Tickets', complaints: 'Réclamations', kb: 'Base de connaissances', quality: 'Qualité', agent: 'Agent', AGENT: 'AGENT',
+fr: { sAdmin: 'ADMINISTRATION', users: 'Employés', signIn: 'Connexion', username: 'Nom d\'utilisateur', password: 'Mot de passe', fullName: 'Nom complet', authH: 'Chaque appel, <em>une seule console</em>.', authP: 'Appels, clients, tickets et réclamations pour chaque agent, avec la qualité mesurée sur chaque appel.', authFt: 'Version de démonstration — ce n\'est pas le système de production de la société.', tagSmall: 'CONSOLE AGENT · DÉMO', setupNote: 'Première utilisation : créez le compte administrateur. Vous ajouterez les employés après la connexion.', createAdmin: 'Créer l\'administrateur', demoLogin: 'Mode démo : les comptes restent dans ce navigateur. N\'utilisez pas de vrais mots de passe de la société.', badLogin: 'Nom d\'utilisateur ou mot de passe incorrect.', locked: 'Trop de tentatives. Réessayez dans 15 minutes.', role: 'Rôle', admin: 'Administrateur', supervisor: 'Superviseur', agentR: 'Agent', ext: 'Extension', extPass: 'Mot de passe de l\'extension', active: 'Actif', disabled: 'Désactivé', lastLogin: 'Dernière connexion', newUser: 'Nouvel employé', pwKeep: 'Nouveau mot de passe (vide = inchangé)', pwShort: 'Le mot de passe doit avoir au moins 6 caractères.', userTaken: 'Ce nom d\'utilisateur est déjà pris.', userBad: 'Nom d\'utilisateur : 3 à 40 lettres, chiffres, point, tiret ou @.', usLead: 'Comptes des employés qui utilisent la console. Chaque agent ne voit que ses appels, pauses et évaluations ; superviseurs et administrateurs voient tout.', myPw: 'Changer mon mot de passe', curPw: 'Mot de passe actuel', newPw: 'Nouveau mot de passe', wrongCur: 'Le mot de passe actuel est incorrect.', logoutT: 'Déconnexion', selfErr: 'Vous ne pouvez pas désactiver ou supprimer votre propre compte.', sWork: 'TRAVAIL', sDesign: 'CONCEPTION', sInsight: 'ANALYSE', workspace: 'Espace de travail', customers: 'Clients', tickets: 'Tickets', complaints: 'Réclamations', kb: 'Base de connaissances', quality: 'Qualité', agent: 'Agent', AGENT: 'AGENT',
   spOff: 'Softphone non connecté', spMsg: 'Les appels ne sonneront pas dans ce navigateur jusqu\'à la reconnexion. · Nouvel enregistrement', spNone: 'Aucun compte SIP n\'est encore saisi. Ouvrez Paramètres audio, ou utilisez « Tester un appel entrant ».', spWait: 'Connexion du softphone…', spOk: 'Softphone connecté', spOkMsg: 'Les appels vers le {did} sonneront ici quand vous êtes Disponible.', spFail: 'Échec d\'enregistrement : {r}',
   recon: 'Reconnecter', audio: 'Paramètres audio', today: 'Aujourd\'hui', handled: 'Traités', missed: 'Manqués', avg: 'Durée moy.', newCall: 'Nouvel appel', call: 'Appeler', active: 'Actifs', preview: 'Numérotation en aperçu', history: 'Historique', breaks: 'Mes pauses du jour', recent: 'Mes appels récents', dial: 'Composer',
   noAct: 'Aucune interaction active. Passez en Disponible pour recevoir appels et chats.', onCall: 'En appel', ringing: 'Appel entrant', dialing: 'Appel en cours…', answer: 'Répondre', decline: 'Refuser', hangup: 'Raccrocher', mute: 'Muet', unmute: 'Micro', hold: 'Attente', resume: 'Reprendre', notes: 'Notes d\'appel…', gotAns: 'Répondu', noAns: 'Sans réponse', telNote: 'Pas de softphone : l\'appel ouvre le composeur du téléphone. Indiquez comment il s\'est terminé.', test: 'test', unknown: 'Appelant inconnu',
@@ -44,7 +44,7 @@ fr: { sWork: 'TRAVAIL', sDesign: 'CONCEPTION', sInsight: 'ANALYSE', workspace: '
   kbLead: 'Articles utilisés par les agents et par les réponses suggérées.', ask: 'Posez une question pour tester la recherche', newArt: 'Nouvel article', title: 'Titre', lang: 'Langue', body: 'Texte',
   qaLead: 'Chaque appel reçoit une note automatique selon la grille. Les résultats faibles ou critiques vont à un analyste qualité ; les agents prennent connaissance du retour.', evals: 'Évaluations', crit: 'Échecs critiques', ack: 'Pris en compte', by: 'Par', score: 'Note', critical: 'Critique', acknowledge: 'Prendre en compte', callCol: 'Appel',
   save: 'Enregistrer', cancel: 'Annuler', del: 'Supprimer', edit: 'Modifier', close: 'Fermer', sipTitle: 'Softphone et audio', wss: 'Serveur WebSocket (WSS)', domain: 'Domaine SIP', sipUser: 'Extension / utilisateur', sipPass: 'Mot de passe', display: 'Nom affiché', did: 'Numéro de test (SDA)', mic: 'Microphone', testIn: 'Tester un appel entrant', testFrom: 'Numéro appelant pour le test', sipNote: 'Ces valeurs viennent de la société (administrateur Asterisk/FreeSWITCH). Sans elles, utilisez l\'appel de test pour essayer tout le parcours.', demo: 'Mode démo : les données restent dans ce navigateur.', saved: 'Enregistré', confirmDel: 'Supprimer cet élément ?', yes: 'Oui, supprimer', autoTicket: 'Appel manqué du {n}', noMic: 'L\'accès au microphone a été refusé.' },
-ar: { sWork: 'العمل', sDesign: 'التصميم', sInsight: 'التحليل', workspace: 'مساحة العمل', customers: 'العملاء', tickets: 'التذاكر', complaints: 'الشكاوى', kb: 'قاعدة المعرفة', quality: 'الجودة', agent: 'موظف', AGENT: 'موظف',
+ar: { sAdmin: 'الإدارة', users: 'الموظفون', signIn: 'تسجيل الدخول', username: 'اسم المستخدم', password: 'كلمة المرور', fullName: 'الاسم الكامل', authH: 'كل مكالمة، <em>في شاشة واحدة</em>.', authP: 'المكالمات والعملاء والتذاكر والشكاوى لكل موظف، مع قياس الجودة في كل مكالمة.', authFt: 'نسخة تجريبية — ليست نظام الشركة الرسمي.', tagSmall: 'واجهة الموظف · تجريبية', setupNote: 'أول استعمال: أنشئ حساب المدير، ثم تضيف الموظفين بعد الدخول.', createAdmin: 'إنشاء حساب المدير', demoLogin: 'وضع تجريبي: الحسابات محفوظة في هذا المتصفح فقط. لا تستعمل كلمات مرور الشركة الحقيقية.', badLogin: 'اسم المستخدم أو كلمة المرور غير صحيحة.', locked: 'محاولات كثيرة. حاول بعد 15 دقيقة.', role: 'الدور', admin: 'مدير', supervisor: 'مشرف', agentR: 'موظف', ext: 'الرقم الداخلي', extPass: 'كلمة مرور الرقم الداخلي', active: 'نشط', disabled: 'معطّل', lastLogin: 'آخر دخول', newUser: 'موظف جديد', pwKeep: 'كلمة مرور جديدة (اتركها فارغة للإبقاء)', pwShort: 'كلمة المرور 6 أحرف على الأقل.', userTaken: 'اسم المستخدم مستعمل.', userBad: 'اسم المستخدم: من 3 إلى 40 حرفًا لاتينيًا أو رقمًا أو نقطة أو شرطة أو @.', usLead: 'حسابات الموظفين الذين يستعملون الواجهة. كل موظف يرى مكالماته واستراحاته وتقييماته فقط، والمشرف والمدير يريان الجميع.', myPw: 'تغيير كلمة المرور', curPw: 'كلمة المرور الحالية', newPw: 'كلمة المرور الجديدة', wrongCur: 'كلمة المرور الحالية غير صحيحة.', logoutT: 'تسجيل الخروج', selfErr: 'لا يمكنك تعطيل حسابك أو حذفه.', sWork: 'العمل', sDesign: 'التصميم', sInsight: 'التحليل', workspace: 'مساحة العمل', customers: 'العملاء', tickets: 'التذاكر', complaints: 'الشكاوى', kb: 'قاعدة المعرفة', quality: 'الجودة', agent: 'موظف', AGENT: 'موظف',
   spOff: 'الهاتف البرمجي غير متصل', spMsg: 'لن ترن المكالمات في هذا المتصفح حتى يُعاد الاتصال. · جارٍ التسجيل مجددًا', spNone: 'لم يُدخل حساب SIP بعد. افتح إعدادات الصوت لإضافته، أو استعمل «تجربة مكالمة واردة».', spWait: 'جارٍ اتصال الهاتف البرمجي…', spOk: 'الهاتف البرمجي متصل', spOkMsg: 'المكالمات إلى {did} سترن هنا عندما تكون متاحًا.', spFail: 'فشل التسجيل: {r}',
   recon: 'إعادة الاتصال', audio: 'إعدادات الصوت', today: 'اليوم', handled: 'المعالَجة', missed: 'الفائتة', avg: 'متوسط المدة', newCall: 'مكالمة جديدة', call: 'اتصال', active: 'النشطة', preview: 'الاتصال المسبق', history: 'السجل', breaks: 'استراحاتي اليوم', recent: 'مكالماتي الأخيرة', dial: 'اتصال',
   noAct: 'لا توجد تفاعلات نشطة. اجعل حالتك متاحًا لاستقبال المكالمات والمحادثات.', onCall: 'في مكالمة', ringing: 'مكالمة واردة', dialing: 'جارٍ الاتصال…', answer: 'رد', decline: 'رفض', hangup: 'إنهاء المكالمة', mute: 'كتم', unmute: 'إلغاء الكتم', hold: 'انتظار', resume: 'استئناف', notes: 'ملاحظات المكالمة…', gotAns: 'تم الرد', noAns: 'لم يتم الرد', telNote: 'لا يوجد هاتف برمجي: المكالمة تفتح لوحة الاتصال في هاتفك. حدّد كيف انتهت.', test: 'تجربة', unknown: 'متصل غير معروف',
@@ -70,14 +70,31 @@ const S = { get lang() { return P.lang; } };
 // ---------------- accès aux données ----------------
 const TABLES = ['customers', 'tickets', 'complaints', 'kb', 'calls', 'breaks', 'quality'];
 const D = Object.fromEntries(TABLES.map(x => [x, []]));
+const PERSONAL = new Set(['calls', 'breaks', 'quality']);
+let ME = null, USERS = [];
+const isMgr = () => ME && (ME.role === 'admin' || ME.role === 'supervisor');
+const initials = n => String(n || '?').trim().split(/\s+/).slice(0, 2).map(w => w[0]).join('').toUpperCase();
 let API = null, SERVER_CFG = null;
 
 const ServerApi = {
   mode: 'server',
   async req(method, url, body) {
-    const r = await fetch(url, { method, headers: body ? { 'Content-Type': 'application/json' } : {}, body: body ? JSON.stringify(body) : undefined });
-    if (!r.ok) throw new Error((await r.text()) || r.status);
-    return r.json();
+    const r = await fetch(url, { method, credentials: 'same-origin', headers: body ? { 'Content-Type': 'application/json' } : {}, body: body ? JSON.stringify(body) : undefined });
+    const j = await r.json().catch(() => ({}));
+    if (r.status === 401 && url !== '/api/login' && url !== '/api/me') { showLogin(); }
+    if (!r.ok) { const e = new Error(j.error || r.status); e.code = j.error; e.status = r.status; throw e; }
+    return j;
+  },
+  login: (username, password) => ServerApi.req('POST', '/api/login', { username, password }),
+  logout: () => ServerApi.req('POST', '/api/logout'),
+  me: () => ServerApi.req('GET', '/api/me'),
+  changePw: (current, password) => ServerApi.req('PATCH', '/api/me', { current, password }),
+  needsSetup: async () => false,
+  users: {
+    list: () => ServerApi.req('GET', '/api/users'),
+    create: b => ServerApi.req('POST', '/api/users', b),
+    update: (id, b) => ServerApi.req('PATCH', '/api/users/' + id, b),
+    remove: id => ServerApi.req('DELETE', '/api/users/' + id)
   },
   list: t => ServerApi.req('GET', '/api/' + t + '?limit=2000'),
   create: (t, b) => ServerApi.req('POST', '/api/' + t, b),
@@ -113,9 +130,54 @@ const LocalApi = {
     return this.db;
   },
   persist() { try { localStorage.setItem(LK, JSON.stringify(this.db)); } catch (e) {} },
-  async list(tb) { return this.load()[tb].slice().sort((a, b) => b.id - a.id); },
+  async list(tb) {
+    let rows = this.load()[tb].slice().sort((a, b) => b.id - a.id);
+    if (PERSONAL.has(tb) && !isMgr()) rows = rows.filter(r => r.agent === ME.name);
+    return rows;
+  },
+  async hash(pw, salt) { const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(salt + ':' + pw)); return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join(''); },
+  pub: u => u && ({ id: u.id, username: u.username, name: u.name, role: u.role, active: u.active, sip_user: u.sip_user, has_sip_password: !!u.sip_password, last_login: u.last_login, created_at: u.created_at }),
+  async needsSetup() { return !(this.load().users || []).length; },
+  async setup(b) { const db = this.load(); db.users = db.users || []; await this.users.create({ ...b, role: 'admin', sip_user: '1001' }); return this.login(b.username, b.password); },
+  async login(username, password) {
+    const db = this.load(), u = (db.users || []).find(x => x.username.toLowerCase() === String(username).trim().toLowerCase());
+    if (!u || !u.active || u.pass_hash !== await this.hash(password, u.salt)) { const e = new Error('invalid'); e.code = 'invalid'; throw e; }
+    u.last_login = nowIso(); this.persist();
+    try { localStorage.setItem(LK + '-sid', String(u.id)); } catch (e) {}
+    return this.pub(u);
+  },
+  async logout() { try { localStorage.removeItem(LK + '-sid'); } catch (e) {} return { ok: true }; },
+  async me() { const id = +(localStorage.getItem(LK + '-sid') || 0), u = (this.load().users || []).find(x => x.id === id && x.active); if (!u) { const e = new Error('login'); e.status = 401; throw e; } return this.pub(u); },
+  async changePw(current, password) {
+    const u = this.load().users.find(x => x.id === ME.id);
+    if (u.pass_hash !== await this.hash(current, u.salt)) { const e = new Error('current'); e.code = 'current'; throw e; }
+    u.salt = Math.random().toString(36).slice(2); u.pass_hash = await this.hash(password, u.salt); this.persist(); return this.pub(u);
+  },
+  users: {
+    async list() { return (LocalApi.load().users || []).map(LocalApi.pub); },
+    async create(b) {
+      const db = LocalApi.load(); db.users = db.users || [];
+      checkUser(b, true);
+      if (db.users.some(u => u.username.toLowerCase() === b.username.trim().toLowerCase())) { const e = new Error('username_taken'); e.code = 'username_taken'; throw e; }
+      const salt = Math.random().toString(36).slice(2);
+      const u = { id: ++db.seq, username: b.username.trim(), name: b.name.trim(), role: b.role || 'agent', salt, pass_hash: await LocalApi.hash(b.password, salt), active: b.active === 0 ? 0 : 1, sip_user: b.sip_user || '', sip_password: b.sip_password || '', created_at: nowIso() };
+      db.users.push(u); LocalApi.persist(); return LocalApi.pub(u);
+    },
+    async update(id, b) {
+      const db = LocalApi.load(), u = db.users.find(x => x.id === id);
+      checkUser(b, false);
+      if (b.username && db.users.some(x => x.id !== id && x.username.toLowerCase() === b.username.trim().toLowerCase())) { const e = new Error('username_taken'); e.code = 'username_taken'; throw e; }
+      if (id === ME.id && b.active === 0) { const e = new Error('self'); e.code = 'self'; throw e; }
+      for (const k of ['username', 'name', 'role', 'sip_user', 'active']) if (b[k] !== undefined) u[k] = b[k];
+      if (b.sip_password) u.sip_password = b.sip_password;
+      if (b.password) { u.salt = Math.random().toString(36).slice(2); u.pass_hash = await LocalApi.hash(b.password, u.salt); }
+      LocalApi.persist(); return LocalApi.pub(u);
+    },
+    async remove(id) { if (id === ME.id) { const e = new Error('self'); e.code = 'self'; throw e; } const db = LocalApi.load(); db.users = db.users.filter(x => x.id !== id); LocalApi.persist(); return { ok: true }; }
+  },
   async create(tb, b) {
     const db = this.load(), row = { ...b, id: ++db.seq, created_at: nowIso() };
+    if (PERSONAL.has(tb)) row.agent = ME?.name || row.agent;
     if (tb === 'complaints' && !row.ref) row.ref = 'CMP-' + String(row.id).padStart(5, '0');
     db[tb].push(row);
     if (tb === 'calls' && row.status !== 'ringing') db.quality.push({ ...autoScore(row), id: ++db.seq, created_at: nowIso() });
@@ -125,6 +187,12 @@ const LocalApi = {
   async remove(tb, id) { const db = this.load(); db[tb] = db[tb].filter(x => x.id !== id); this.persist(); return { ok: true }; },
   async simulate(from) { onIncoming({ from, simulated: true }); return { ok: true }; }
 };
+function checkUser(b, isNew) {
+  const bad = c => { const e = new Error(c); e.code = c; throw e; };
+  if (b.username !== undefined && !/^[A-Za-z0-9._@-]{3,40}$/.test(String(b.username).trim())) bad('username');
+  if (isNew && (!b.name || !b.password)) bad('required');
+  if (b.password && String(b.password).length < 6) bad('password_short');
+}
 function autoScore(c) { // même grille que le serveur
   let s = 100, crit = 0;
   if (c.status === 'missed') { s = 0; crit = 1; }
@@ -142,7 +210,7 @@ async function upd(tb, id, b) { await API.update(tb, id, b); await loadAll(tb); 
 async function del(tb, id) { await API.remove(tb, id); await loadAll(tb); }
 
 // ---------------- agent, statut, pauses ----------------
-const agentName = () => (P.sip.display || SERVER_CFG?.sip?.display || 'Hamoude sidi mohamed');
+const agentName = () => ME?.name || '';
 const STC = { off: '#9a8b83', av: '#1f9d55', br: '#f2a31b', tech: '#d64545' };
 const STK = { off: 'offline', av: 'available', br: 'break', tech: 'tech' };
 async function setStatus(v) {
@@ -156,7 +224,7 @@ async function setStatus(v) {
 // ---------------- softphone (JsSIP) ----------------
 let UA = null, spState = 'none', spReason = '';
 const sipCfg = () => {
-  const s = SERVER_CFG?.sip || {};
+  const s = SERVER_CFG?.sip || (ME ? { user: ME.sip_user || '', display: ME.name } : {});
   const m = { ...s }; for (const k in P.sip) if (P.sip[k]) m[k] = P.sip[k];
   if (!m.did) m.did = '20200107';
   return m;
@@ -326,17 +394,23 @@ function renderCall() {
 
 // ---------------- rendus ----------------
 let VIEW = 'workspace';
-const VIEWS = ['workspace', 'customers', 'tickets', 'complaints', 'kb', 'quality'];
+const VIEWS = ['workspace', 'customers', 'tickets', 'complaints', 'kb', 'quality', 'users'];
 function i18n() {
   document.documentElement.lang = S.lang; document.documentElement.dir = S.lang === 'ar' ? 'rtl' : 'ltr';
   document.querySelectorAll('[data-t]').forEach(e => e.textContent = t(e.dataset.t));
   document.querySelectorAll('[data-l]').forEach(b => b.classList.toggle('on', b.dataset.l === S.lang));
+  $('authH').innerHTML = t('authH'); $('logout').title = t('logoutT');
+  if (typeof authLabels === 'function' && !$('auth').hidden) authLabels();
   $('dial').placeholder = sipCfg().did;
   renderSp(); renderCall(); renderAll();
 }
 function renderAll() {
   const n = agentName();
   ['meName', 'agName', 'profName'].forEach(id => $(id).textContent = n);
+  ['meAv', 'bigAv'].forEach(id => $(id).textContent = initials(n));
+  if (ME) $('meRole').textContent = t(ME.role === 'agent' ? 'agentR' : ME.role);
+  if (ME) $('agRole').textContent = ME.role === 'agent' ? t('AGENT') : t(ME.role).toUpperCase();
+  $('adminNav').hidden = !(ME && ME.role === 'admin');
   $('stDot').style.background = STC[P.status]; $('stTxt').textContent = t(STK[P.status]);
   $('ttl').textContent = t(VIEW);
   renderTopAction();
@@ -346,9 +420,10 @@ function renderAll() {
   if (VIEW === 'complaints') renderComplaints();
   if (VIEW === 'kb') renderKb();
   if (VIEW === 'quality') renderQuality();
+  if (VIEW === 'users') renderUsers();
 }
 function renderTopAction() {
-  const a = { customers: ['addCu', () => editCustomer()], tickets: ['newTicket', () => editTicket()], complaints: ['record', () => editComplaint()], kb: ['newArt', () => editKb()] }[VIEW];
+  const a = { customers: ['addCu', () => editCustomer()], tickets: ['newTicket', () => editTicket()], complaints: ['record', () => editComplaint()], kb: isMgr() ? ['newArt', () => editKb()] : null, users: ['newUser', () => editUser()] }[VIEW];
   $('topAction').innerHTML = a ? `<button class="btn red" id="topBtn">+ ${t(a[0])}</button>` : '';
   if (a) $('topBtn').onclick = a[1];
 }
@@ -466,7 +541,7 @@ function renderKb() {
   const scored = D.kb.map(a => { const txt = (a.title + ' ' + a.category + ' ' + a.body).toLowerCase(); return [a, words.reduce((s, w) => s + (txt.includes(w) ? (a.title.toLowerCase().includes(w) ? 3 : 1) : 0), 0)]; });
   const rows = words.length ? scored.filter(x => x[1] > 0).sort((a, b) => b[1] - a[1]).map(x => x[0]) : D.kb.slice().sort((a, b) => a.id - b.id);
   $('v-kb').innerHTML = `<div class="hd"><p class="lead" style="margin:0">${t('kbLead')}</p><label class="srch">⌕<input type="search" id="kbQ" placeholder="${t('ask')}" value="${esc(kbQ)}"></label></div>
-  <div class="kbg" style="margin-top:12px">${rows.length ? rows.map(a => `<div class="kbc" dir="auto"><h4>📖<span>${esc(a.title)}</span><span class="tag" style="flex:none">${esc(a.lang || '')}</span></h4><div class="cat">${esc(a.category || '')}</div><p>${esc(a.body)}</p><div class="act"><button class="btn sm" data-edit="kb:${a.id}">${t('edit')}</button></div></div>`).join('') : `<div class="card empty">${INBOX}${t('none')}</div>`}</div>`;
+  <div class="kbg" style="margin-top:12px">${rows.length ? rows.map(a => `<div class="kbc" dir="auto"><h4>📖<span>${esc(a.title)}</span><span class="tag" style="flex:none">${esc(a.lang || '')}</span></h4><div class="cat">${esc(a.category || '')}</div><p>${esc(a.body)}</p>${isMgr() ? `<div class="act"><button class="btn sm" data-edit="kb:${a.id}">${t('edit')}</button></div>` : ''}</div>`).join('') : `<div class="card empty">${INBOX}${t('none')}</div>`}</div>`;
   $('kbQ').oninput = e => { kbQ = e.target.value; renderKb(); const i = $('kbQ'); i.focus(); i.setSelectionRange(i.value.length, i.value.length); };
 }
 
@@ -478,13 +553,47 @@ function renderQuality() {
   <div class="card">${rows.length ? `<div class="scroll"><table class="t"><thead><tr><th>${t('callCol')}</th><th>${t('agent')}</th><th>${t('by')}</th><th class="r">${t('score')}</th><th class="r">${t('critical')}</th><th></th></tr></thead><tbody>${rows.map(r => `<tr><td class="n">${dt(r.created_at)} · ${esc(r.number || '—')}</td><td>${esc(r.agent || '')}</td><td><span class="tag auto">⚙ ${esc(r.reviewer || 'Automated')}</span></td><td class="r n"><b style="color:${r.score >= 80 ? 'var(--ok)' : r.score >= 50 ? 'var(--warn)' : 'var(--red)'}">${r.score}</b></td><td class="r">${r.critical ? '<span style="color:var(--red)">⊘</span>' : '—'}</td><td class="r">${r.acknowledged ? `<span class="tag ok">✓ ${t('ack')}</span>` : `<button class="btn sm" data-ack="${r.id}">${t('acknowledge')}</button>`}</td></tr>`).join('')}</tbody></table></div>` : `<div class="empty">${INBOX}${t('none')}</div>`}</div>`;
 }
 
+// --- Employés (administrateur)
+async function renderUsers() {
+  if (!ME || ME.role !== 'admin') { $('v-users').innerHTML = ''; return; }
+  try { USERS = await API.users.list(); } catch (e) { USERS = []; }
+  const roleT = r => t(r === 'agent' ? 'agentR' : r);
+  $('v-users').innerHTML = `<p class="lead">${t('usLead')}</p><div class="card"><div class="scroll"><table class="t"><thead><tr><th>${t('fullName')}</th><th>${t('username')}</th><th>${t('role')}</th><th>${t('ext')}</th><th>${t('status')}</th><th>${t('lastLogin')}</th><th></th></tr></thead><tbody>${USERS.map(u => `<tr><td><span class="row" style="flex-wrap:nowrap;align-items:center"><span class="av" style="background:var(--side);color:#f6a46e">${esc(initials(u.name))}</span><b>${esc(u.name)}</b></span></td><td class="n">${esc(u.username)}</td><td><span class="tag ${u.role === 'admin' ? 'auto' : ''}">${roleT(u.role)}</span></td><td class="n">${esc(u.sip_user || '—')}</td><td><span class="tag ${u.active ? 'ok' : 'bad'}">${u.active ? t('active') : t('disabled')}</span></td><td class="n">${dt(u.last_login)}</td><td><button class="btn sm" data-user="${u.id}">${t('edit')}</button></td></tr>`).join('')}</tbody></table></div></div>`;
+}
+const errMsg = e => ({ invalid: t('badLogin'), locked: t('locked'), password_short: t('pwShort'), username_taken: t('userTaken'), username: t('userBad'), current: t('wrongCur'), self: t('selfErr'), required: t('fullName') + ' / ' + t('password') }[e.code] || e.message);
+function editUser(u) {
+  const roles = [['agent', t('agentR')], ['supervisor', t('supervisor')], ['admin', t('admin')]];
+  dialog(u ? u.name : t('newUser'), [
+    ['name', t('fullName'), 'text', { req: 1 }],
+    ['username', t('username'), 'text', { req: 1 }],
+    ['password', u ? t('pwKeep') : t('password'), 'password', u ? {} : { req: 1 }],
+    ['role', t('role'), 'select', { list: roles, def: 'agent' }],
+    ['sip_user', t('ext'), 'text', { def: '' }],
+    ['sip_password', t('extPass') + (u?.has_sip_password ? ' (••••••)' : ''), 'password', {}],
+    ['active', t('status'), 'select', { list: [['1', t('active')], ['0', t('disabled')]], def: '1' }]
+  ], u ? { ...u, password: '', sip_password: '', active: String(u.active) } : null,
+  async b => {
+    b.active = +b.active;
+    if (!b.password) delete b.password;
+    if (!b.sip_password) delete b.sip_password;
+    try { u ? await API.users.update(u.id, b) : await API.users.create(b); }
+    catch (e) { throw new Error(errMsg(e)); }
+    if (u && u.id === ME.id) ME = await API.me();
+    renderAll();
+  }, u && u.id !== ME.id && (async () => { await API.users.remove(u.id); renderAll(); }));
+}
+function changeMyPw() {
+  dialog(t('myPw'), [['current', t('curPw'), 'password', { req: 1 }], ['password', t('newPw'), 'password', { req: 1 }]], null,
+    async b => { try { await API.changePw(b.current, b.password); } catch (e) { throw new Error(errMsg(e)); } });
+}
+
 // ---------------- formulaires ----------------
 function dialog(title, fields, row, onSave, onDelete) {
   const f = fields.map(([k, label, type, opts]) => {
     const v = row?.[k] ?? (opts && opts.def) ?? '';
     if (type === 'select') return `<label>${label}<select name="${k}">${opts.list.map(o => `<option value="${esc(o[0])}" ${String(v) === String(o[0]) ? 'selected' : ''}>${esc(o[1])}</option>`).join('')}</select></label>`;
     if (type === 'textarea') return `<label>${label}<textarea name="${k}" dir="auto">${esc(v)}</textarea></label>`;
-    return `<label>${label}<input name="${k}" type="${type || 'text'}" ${opts?.list ? `list="dl-${k}"` : ''} ${opts?.req ? 'required' : ''} value="${esc(v)}" dir="auto">${opts?.list ? `<datalist id="dl-${k}">${opts.list.map(o => `<option value="${esc(o)}">`).join('')}</datalist>` : ''}</label>`;
+    return `<label>${label}<input name="${k}" type="${type || 'text'}" ${type === 'password' ? 'autocomplete="new-password"' : ''} ${opts?.list ? `list="dl-${k}"` : ''} ${opts?.req ? 'required' : ''} value="${esc(v)}" dir="auto">${opts?.list ? `<datalist id="dl-${k}">${opts.list.map(o => `<option value="${esc(o)}">`).join('')}</datalist>` : ''}</label>`;
   }).join('');
   $('modal').innerHTML = `<div class="ov" id="ov"><form class="dlg fm" id="fm"><h3>${esc(title)}</h3>${f}<div class="row" style="margin-top:6px">${onDelete ? `<button type="button" class="btn" id="fDel" style="flex:none;color:var(--red)">${t('del')}</button>` : ''}<button type="button" class="btn" id="fCancel">${t('cancel')}</button><button class="btn dark">${t('save')}</button></div></form></div>`;
   const close = () => $('modal').innerHTML = '';
@@ -502,11 +611,11 @@ function editCustomer(row) {
 function editTicket(row) {
   const pr = [['High', t('high')], ['Medium', t('medium')], ['Low', t('low')]], st = [['Open', t('open')], ['In progress', t('inprog')], ['Closed', t('closed')]];
   dialog(t(row ? 'edit' : 'newTicket'), [['subject', t('subject'), 'text', { req: 1 }], ['phone', t('phone'), 'tel'], ['priority', t('priority'), 'select', { list: pr, def: 'Medium' }], ['status', t('status'), 'select', { list: st, def: 'Open' }], ['source', t('source'), 'text', { def: 'Agent', list: ['Agent', 'Dropped call', 'CRM lookup failure', 'Voicemail'] }], ['notes', t('description'), 'textarea']], row,
-    b => { b.phone = fmt(b.phone); if (!row) b.due_at = new Date(Date.now() + ({ High: 4, Medium: 24, Low: 72 }[b.priority]) * 3600e3).toISOString(); b.customer_id = findCustomer(b.phone)?.id || null; return row ? upd('tickets', row.id, b) : add('tickets', b); }, row && (() => del('tickets', row.id)));
+    b => { b.phone = fmt(b.phone); if (!row) b.due_at = new Date(Date.now() + ({ High: 4, Medium: 24, Low: 72 }[b.priority]) * 3600e3).toISOString(); b.customer_id = findCustomer(b.phone)?.id || null; return row ? upd('tickets', row.id, b) : add('tickets', b); }, row && isMgr() && (() => del('tickets', row.id)));
 }
 function editComplaint(row, phone) {
   dialog(t(row ? 'edit' : 'record'), [['phone', t('phone'), 'tel', { def: phone || '' }], ['category', t('category'), 'select', { list: CATS.map(c => [c, c]), def: 'Network and data' }], ['area', t('area'), 'text', { list: AREAS }], ['channel', t('channel'), 'select', { list: [['Phone', 'Phone'], ['WhatsApp', 'WhatsApp'], ['Shop', 'Shop'], ['Email', 'Email']], def: 'Phone' }], ['description', t('description'), 'textarea']], row,
-    b => { b.phone = fmt(b.phone); b.customer_id = findCustomer(b.phone)?.id || null; if (!row) b.status = 'Open'; return row ? upd('complaints', row.id, b) : add('complaints', b); }, row && (() => del('complaints', row.id)));
+    b => { b.phone = fmt(b.phone); b.customer_id = findCustomer(b.phone)?.id || null; if (!row) b.status = 'Open'; return row ? upd('complaints', row.id, b) : add('complaints', b); }, row && isMgr() && (() => del('complaints', row.id)));
 }
 function editKb(row) {
   dialog(t(row ? 'edit' : 'newArt'), [['title', t('title'), 'text', { req: 1 }], ['category', t('category'), 'text', { list: ['Billing', 'Complaints', 'Offers', 'Services', 'Technical'] }], ['lang', t('lang'), 'select', { list: [['fr', 'fr'], ['ar', 'ar'], ['en', 'en']], def: 'fr' }], ['body', t('body'), 'textarea']], row,
@@ -540,7 +649,7 @@ function toast(msg) { let el = document.querySelector('.toast'); if (!el) { el =
 
 // ---------------- navigation et événements ----------------
 function show(v) {
-  if (!VIEWS.includes(v)) v = 'workspace';
+  if (!VIEWS.includes(v) || (v === 'users' && ME?.role !== 'admin')) v = 'workspace';
   VIEW = v;
   document.querySelectorAll('.nv').forEach(b => b.classList.toggle('on', b.dataset.v === v));
   VIEWS.forEach(x => $('v-' + x).hidden = x !== v);
@@ -559,6 +668,7 @@ document.addEventListener('click', async e => {
   if (b.dataset.edit) { const [tb, id] = b.dataset.edit.split(':'); const row = byId(tb, +id); ({ customers: editCustomer, tickets: editTicket, complaints: editComplaint, kb: editKb })[tb](row); }
   if (b.dataset.res) { const c = byId('complaints', +b.dataset.res); await upd('complaints', c.id, c.status === 'Resolved' ? { status: 'Open', resolved_at: null } : { status: 'Resolved', resolved_at: nowIso() }); }
   if (b.dataset.ack) await upd('quality', +b.dataset.ack, { acknowledged: 1 });
+  if (b.dataset.user) editUser(USERS.find(u => u.id === +b.dataset.user));
 });
 $('newCall').onclick = openDial; $('dialBtn').onclick = openDial; $('prev').onclick = openDial;
 $('go').onclick = () => placeCall($('dial').value);
@@ -570,6 +680,57 @@ document.addEventListener('keydown', e => { if (e.altKey && (e.key === 'd' || e.
 window.addEventListener('hashchange', () => show(location.hash.slice(1)));
 setInterval(() => { if (D.breaks.some(b => !b.ended_at)) renderWorkspace(); }, 1000);
 
+// ---------------- connexion ----------------
+let SETUP = false, booted = false;
+async function showLogin() {
+  ME = null;
+  if (UA) { try { UA.stop(); } catch (e) {} UA = null; }
+  $('app').hidden = true; $('auth').hidden = false; $('modal').innerHTML = '';
+  SETUP = await API.needsSetup();
+  $('setupNote').hidden = !SETUP; $('lName').hidden = !SETUP;
+  $('lName').querySelector('input').required = SETUP;
+  authLabels();
+  $('loginForm').elements.password.autocomplete = SETUP ? 'new-password' : 'current-password';
+  $('demoNote').hidden = API.mode !== 'local';
+  $('authErr').textContent = '';
+  setTimeout(() => $('loginForm').querySelector(SETUP ? '[name=name]' : '[name=username]').focus(), 50);
+}
+function authLabels() { $('authTitle').textContent = SETUP ? t('createAdmin') : t('signIn'); $('authGo').textContent = SETUP ? t('createAdmin') : t('signIn'); }
+$('loginForm').onsubmit = async e => {
+  e.preventDefault();
+  const f = e.target.elements, go = $('authGo');
+  $('authErr').textContent = ''; go.disabled = true;
+  try {
+    if (SETUP) await API.setup({ name: f.name.value, username: f.username.value, password: f.password.value });
+    else await API.login(f.username.value, f.password.value);
+    f.password.value = '';
+    await enter();
+  } catch (err) { $('authErr').textContent = errMsg(err); }
+  go.disabled = false;
+};
+async function enter() {
+  ME = await API.me();
+  if (API.mode === 'server') SERVER_CFG = await ServerApi.req('GET', '/api/config');
+  $('auth').hidden = true; $('app').hidden = false;
+  if (!booted && API.mode === 'server') {
+    booted = true;
+    const es = new EventSource('/api/events');
+    es.addEventListener('incoming', ev => onIncoming(JSON.parse(ev.data)));
+    es.addEventListener('change', ev => { const d = JSON.parse(ev.data); clearTimeout(es._t); es._t = setTimeout(() => loadAll(d.table), 150); });
+  }
+  i18n();
+  show(location.hash.slice(1) || 'workspace');
+  await loadAll();
+  connectSip();
+}
+$('logout').onclick = async () => {
+  if (CALL) return toast(t('onCall'));
+  if (P.status !== 'off') await setStatus('off');
+  try { await API.logout(); } catch (e) {}
+  showLogin();
+};
+$('meBtn').onclick = changeMyPw;
+
 // ---------------- démarrage ----------------
 (async () => {
   try {
@@ -577,14 +738,8 @@ setInterval(() => { if (D.breaks.some(b => !b.ended_at)) renderWorkspace(); }, 1
     if (!r.ok) throw 0;
     const j = await r.json(); if (!j.ok) throw 0;
     API = ServerApi;
-    SERVER_CFG = await ServerApi.req('GET', '/api/config');
-    const es = new EventSource('/api/events');
-    es.addEventListener('incoming', e => onIncoming(JSON.parse(e.data)));
-    es.addEventListener('change', e => { const d = JSON.parse(e.data); clearTimeout(es._t); es._t = setTimeout(() => loadAll(d.table), 150); });
   } catch (e) { API = LocalApi; }
   i18n();
-  show(location.hash.slice(1) || 'workspace');
-  await loadAll();
-  connectSip();
+  try { await enter(); } catch (e) { showLogin(); }
 })();
 }
