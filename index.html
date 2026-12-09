@@ -1,263 +1,115 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Mini Centre d'Appels</title>
-<meta name="claude:search" content="Espace agent d'un mini centre d'appels, en français et en arabe. L'agent change son statut, lance un appel vers le 20200107 ou un autre numéro, chronomètre l'appel et voit ses statistiques du jour, ses pauses, ses clients et ses tickets. Une barre latérale brun foncé et des cartes claires, comme un softphone de centre de contact.">
+<title>IPCC — Agent</title>
+<meta name="claude:search" content="Call-center agent console with a dark brown sidebar: workspace with softphone, today's handled, missed and average talk, breaks and recent calls; customers, tickets, complaints with charts, knowledge base and quality scores. Receives SIP calls in the browser and keeps everything in a database. English, French and Arabic.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&family=Noto+Kufi+Arabic:wght@400;700&display=swap" rel="stylesheet">
-<style>
-/* VOICE: outil de travail calme et net, comme un vrai poste d'agent
-   IDEA: le pupitre d'un agent — statut, chrono, compteurs du jour
-   PICTURE: la carte d'appel en cours, grand chrono, au centre
-   COLOUR and TYPE: brun café foncé, fond crème clair, accent orange ; Figtree / Noto Kufi Arabic
-   LAYOUT: barre latérale + colonne pupitre + colonne activité ; empilé sur téléphone */
-:root{color-scheme:light dark;--bg:light-dark(#f4f1ee,#141110);--card:light-dark(#fff,#1f1a18);--ink:light-dark(#2a1d17,#f1e9e4);--mut:light-dark(#7c6d65,#a8988f);--side:#3a2219;--acc:#f26a1b;--ok:#1f9d55;--bad:#d64545;--line:light-dark(#e7e0db,#342b27)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,"Noto Kufi Arabic",system-ui,sans-serif;overflow-x:clip}
-[dir=rtl] body{font-family:"Noto Kufi Arabic",Figtree,system-ui,sans-serif}
-button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
-button{cursor:pointer;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);padding:0 14px}
-button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-.num{white-space:nowrap;font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:embed}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Noto+Kufi+Arabic:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-<style>
-.app{display:grid;grid-template-columns:230px minmax(0,1fr);min-height:100vh}
-aside{background:var(--side);color:#f3e6df;padding:22px 14px;display:flex;flex-direction:column;gap:6px}
-.logo{font-weight:800;font-size:30px;letter-spacing:-1px;padding:0 10px 14px}.logo b{color:var(--acc)}
-.nav{background:none;border:0;color:inherit;text-align:start;display:flex;gap:10px;align-items:center;width:100%}
-.nav.on{background:#5a3527}
-.who{margin-top:auto;display:flex;gap:10px;align-items:center;padding:10px;border-top:1px solid #5a3527;font-size:14px}
-.av{width:38px;height:38px;border-radius:50%;background:#5a3527;display:grid;place-items:center;font-weight:800;flex:none}
-@media(max-width:760px){.app{grid-template-columns:1fr}aside{flex-direction:row;flex-wrap:wrap;padding:10px;align-items:center}.logo{padding:0 8px;font-size:22px}.nav{width:auto}.who{display:none}}
-</style>
 <div class="app">
 <aside>
-  <div class="logo">Mini<b>CC</b></div>
-  <button class="nav on" data-v="work" data-t="nWork">Espace de travail</button>
-  <button class="nav" data-v="cust" data-t="nCust">Clients</button>
-  <button class="nav" data-v="tick" data-t="nTick">Tickets</button>
-  <div class="who"><div class="av">HS</div><div><b>Hamoud Sidi Mohamed</b><br><span data-t="agent">Agent</span></div></div>
+  <div class="logo">IPCC<i class="a"></i><i class="b"></i></div>
+  <div class="sec" data-t="sWork">WORK</div>
+  <button class="nv" data-v="workspace"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="1"/><rect x="17" y="14" width="4" height="6" rx="1"/></svg><span data-t="workspace">Workspace</span></button>
+  <button class="nv" data-v="customers"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="16" height="18" rx="2"/><circle cx="12" cy="10" r="3"/><path d="M7 18c1-3 9-3 10 0"/></svg><span data-t="customers">Customers</span></button>
+  <button class="nv" data-v="tickets"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7h18v4a2 2 0 0 0 0 4v4H3v-4a2 2 0 0 0 0-4z"/></svg><span data-t="tickets">Tickets</span></button>
+  <button class="nv" data-v="complaints"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v12H8l-4 4z"/><path d="M12 8v3M12 13h0"/></svg><span data-t="complaints">Complaints</span></button>
+  <div class="sec" data-t="sDesign">DESIGN</div>
+  <button class="nv" data-v="kb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 5h7a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H2zM22 5h-7a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h8z"/></svg><span data-t="kb">Knowledge base</span></button>
+  <div class="sec" data-t="sInsight">INSIGHT</div>
+  <button class="nv" data-v="quality"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2h6v2M9 13l2 2 4-4"/></svg><span data-t="quality">Quality</span></button>
+  <div class="me"><div class="av">HS</div><div><b id="meName">Hamoude sidi mohamed</b><span data-t="agent">Agent</span></div></div>
 </aside>
+
 <main>
-<style>
-header{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:16px max(3vw,14px);border-bottom:1px solid var(--line);background:var(--card)}
-h1{font-size:26px;line-height:1.1;margin:0}
-.hr{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.pill{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;background:var(--side);color:#fff;font-size:14px}
-.dot{width:10px;height:10px;border-radius:50%;background:var(--mut);flex:none}
-select{min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);padding:0 10px}
-</style>
-<header>
-  <h1 id="title" data-t="nWork">Espace de travail</h1>
-  <div class="hr">
-    <span class="pill"><span class="dot" id="sDot"></span><span id="sTxt">Hors ligne</span></span>
-    <select id="status" aria-label="Statut">
-      <option value="off" data-t="sOff">Hors ligne</option>
-      <option value="av" data-t="sAv">Disponible</option>
-      <option value="br" data-t="sBr">Pause</option>
-      <option value="tech" data-t="sTech">Problème technique</option>
-    </select>
-    <button id="lang">ع</button>
+  <div class="top">
+    <h1 id="ttl">Workspace</h1>
+    <div class="tr">
+      <span id="topAction"></span>
+      <span class="ag"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="1"/><rect x="17" y="14" width="4" height="6" rx="1"/></svg><span id="agName">Hamoude sidi mohamed</span> <b data-t="AGENT">AGENT</b></span>
+      <span class="lg"><button data-l="en">EN</button><button data-l="fr">FR</button><button data-l="ar">ع</button></span>
+      <span class="sp" id="spPill"></span>
+      <span class="stw"><button class="stb" id="stBtn"><span class="dot" id="stDot"></span><span id="stTxt">Offline</span> ▾</button>
+        <div class="menu" id="stMenu" hidden>
+          <button data-s="av"><span class="dot" style="background:#1f9d55"></span><span data-t="login">Log in to queues</span></button>
+          <button data-s="br"><span class="dot" style="background:#f2a31b"></span><span data-t="break">Break</span></button>
+          <button data-s="tech"><span class="dot" style="background:#d64545"></span><span data-t="tech">Technical issue</span></button>
+          <button data-s="off"><span class="dot"></span><span data-t="logout">Log out of queues</span></button>
+        </div>
+      </span>
+    </div>
   </div>
-</header>
 
-<style>
-.wrap{padding:max(2.5vw,14px);display:grid;gap:16px}
-.grid{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:16px;align-items:start}
-@media(max-width:1000px){.grid{grid-template-columns:1fr}}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
-.card h2{font-size:17px;margin:0 0 12px}
-.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.st{background:var(--bg);border-radius:12px;padding:12px}.st b{display:block;font-size:clamp(24px,4vw,32px);line-height:1.1}.st span{font-size:13px;color:var(--mut)}
-.call{background:var(--side);color:#fff;border-radius:16px;padding:20px;display:grid;gap:12px}
-.call .lbl{font-size:14px;opacity:.8}
-.big{font-size:clamp(40px,7vw,56px);font-weight:800;line-height:1}
-.cnum{font-size:22px;font-weight:600}
-.cnum a{color:#ffd2b5}
-.go{background:var(--acc);border:0;color:#fff;font-weight:700;width:100%}
-.row{display:flex;gap:8px;flex-wrap:wrap}.row>button{flex:1}
-.ok{background:var(--ok);border:0;color:#fff}.bad{background:var(--bad);border:0;color:#fff}
-.note{font-size:13px;color:var(--mut)}
-.call .note{color:#e6cfc3}
-ul.list{list-style:none;margin:0;padding:0}
-ul.list li{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);align-items:center;flex-wrap:wrap}
-ul.list li:last-child{border:0}
-.tag{font-size:13px;padding:2px 8px;border-radius:999px;background:var(--bg);white-space:nowrap}
-.tag.a{color:var(--ok)}.tag.m{color:var(--bad)}
-.brk{font-size:13px;padding:4px 10px;border-radius:999px;background:light-dark(#e6f5ec,#17301f);color:var(--ok)}
-.empty{color:var(--mut);text-align:center;padding:18px 0}
-</style>
-<section class="wrap" id="v-work">
-  <div class="grid">
-    <div style="display:grid;gap:16px">
-      <div class="call" id="callBox">
-        <div class="lbl" id="cLbl" data-t="ready">Prêt à appeler</div>
-        <div class="big num" id="timer">00:00</div>
-        <div class="cnum"><a id="cLink" class="num" href="tel:+22220200107">20200107</a></div>
-        <div id="cIdle">
-          <div class="row" style="margin-bottom:8px">
-            <input id="dial" class="num" inputmode="tel" value="20200107" aria-label="Numéro" style="flex:1;min-height:44px;border-radius:10px;border:0;padding:0 12px;color:#2a1d17">
+  <!-- Espace de travail -->
+  <section class="page" id="v-workspace">
+    <div class="grid">
+      <div class="col">
+        <div class="warn" id="spBox">
+          <h3 id="spH"></h3>
+          <p id="spP"></p>
+          <div class="row">
+            <button class="btn" id="recon" style="flex:none">✆ <span data-t="recon">Reconnect</span></button>
+            <button class="btn ghost" id="audio" style="flex:none">⚙ <span data-t="audio">Audio settings</span></button>
           </div>
-          <button class="go" id="newCall" data-t="newCall">Nouvel appel</button>
         </div>
-        <div class="row" id="cLive" hidden>
-          <button class="ok" id="endA" data-t="endA">Terminer (répondu)</button>
-          <button class="bad" id="endM" data-t="endM">Sans réponse</button>
+        <div class="card">
+          <div class="tdy"><span data-t="today">Today</span><span class="row" style="align-items:center;flex:none"><button class="ic" id="refresh" aria-label="Refresh">↻</button><span class="cn" id="cn"><span id="cnT"></span></span></span></div>
+          <div class="s3">
+            <div><b class="n" id="h1">0</b><span data-t="handled">Handled</span></div>
+            <div><b class="n" id="m1">0</b><span data-t="missed">Missed</span></div>
+            <div><b class="n" id="a1">00:00</b><span data-t="avg">Avg talk</span></div>
+          </div>
+          <button class="nc" id="newCall">✆ <span data-t="newCall">New call</span> <kbd>Alt+D</kbd></button>
+          <div class="dial" id="dialBox" hidden>
+            <input id="dial" class="n" inputmode="tel" aria-label="Number" autocomplete="off">
+            <button class="btn" id="go" style="background:var(--acc);color:#fff;border:0" data-t="call">Call</button>
+          </div>
         </div>
-        <div class="note" data-t="telNote">Le bouton ouvre le composeur du téléphone. Si rien ne s'ouvre, composez le numéro affiché.</div>
+        <div class="card">
+          <div class="hd"><h3 data-t="active">Active</h3><span class="cnt n" id="actN">0</span></div>
+          <div id="active"></div>
+          <button class="btn ghost" id="prev" style="margin-top:6px">⏭ <span data-t="preview">Preview dialing</span></button>
+          <div class="hd" style="margin-top:12px"><h3 data-t="history">History</h3></div>
+          <div class="histbox"><ul class="hi" id="hist"></ul></div>
+        </div>
       </div>
-      <div class="card">
-        <h2 data-t="today">Aujourd'hui</h2>
-        <div class="stats">
-          <div class="st"><b class="num" id="kH">0</b><span data-t="handled">Traités</span></div>
-          <div class="st"><b class="num" id="kM">0</b><span data-t="missed">Manqués</span></div>
-          <div class="st"><b class="num" id="kA">00:00</b><span data-t="avg">Durée moy.</span></div>
+      <div class="col">
+        <div class="card prof">
+          <div class="big">HS</div>
+          <div><h2 id="profName">Hamoude sidi mohamed</h2><p id="profP"></p></div>
+          <span class="pst"><span class="dot" id="pDot"></span><span id="pTxt"></span></span>
+        </div>
+        <div class="k3" style="margin:0">
+          <div class="card kpi"><span data-t="handled">Handled</span><b class="n" id="h2">0</b></div>
+          <div class="card kpi"><span data-t="avg">Avg talk</span><b class="n" id="a2">00:00</b></div>
+          <div class="card kpi"><span data-t="missed">Missed</span><b class="n" id="m2">0</b></div>
+        </div>
+        <div class="card">
+          <div class="hd"><h3 data-t="breaks">My breaks today</h3><span class="bt n" id="brT">00:00:00 / 02:00:00</span></div>
+          <table class="tb"><tbody id="brk"></tbody></table>
+        </div>
+        <div class="card">
+          <div class="hd"><h3 data-t="recent">My recent calls</h3></div>
+          <div id="recent"></div>
+          <button class="btn ghost" id="dialBtn" style="margin-top:6px">✆ <span data-t="dial">Dial</span></button>
         </div>
       </div>
     </div>
-    <div style="display:grid;gap:16px">
-      <div class="card">
-        <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:8px"><h2 style="margin:0" data-t="breaks">Mes pauses du jour</h2><span class="brk num" id="brTot">00:00:00 / 02:00:00</span></div>
-        <ul class="list" id="brList"></ul>
-      </div>
-      <div class="card">
-        <h2 data-t="recent">Mes appels récents</h2>
-        <ul class="list" id="callList"></ul>
-      </div>
-    </div>
-  </div>
-</section>
+  </section>
 
-<style>
-form.add{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px;margin-bottom:12px}
-form.add input,form.add select{min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);padding:0 10px}
-form.add button{background:var(--side);color:#fff;border:0}
-.del{min-height:36px;padding:0 10px;font-size:14px}
-</style>
-<section class="wrap" id="v-cust" hidden>
-  <div class="card">
-    <h2 data-t="nCust">Clients</h2>
-    <form class="add" id="fCust">
-      <input id="cuN" required data-p="name" placeholder="Nom">
-      <input id="cuP" required class="num" inputmode="tel" data-p="phone" placeholder="Téléphone">
-      <button data-t="add">Ajouter</button>
-    </form>
-    <ul class="list" id="custList"></ul>
-  </div>
-</section>
-<section class="wrap" id="v-tick" hidden>
-  <div class="card">
-    <h2 data-t="nTick">Tickets</h2>
-    <form class="add" id="fTick">
-      <input id="tiS" required data-p="subject" placeholder="Objet">
-      <input id="tiP" class="num" inputmode="tel" data-p="phone" placeholder="Téléphone">
-      <select id="tiK"><option value="r" data-t="kReq">Demande</option><option value="c" data-t="kComp">Réclamation</option></select>
-      <button data-t="add">Ajouter</button>
-    </form>
-    <ul class="list" id="tickList"></ul>
-  </div>
-</section>
+  <section class="page" id="v-customers" hidden></section>
+  <section class="page" id="v-tickets" hidden></section>
+  <section class="page" id="v-complaints" hidden></section>
+  <section class="page" id="v-kb" hidden></section>
+  <section class="page" id="v-quality" hidden></section>
 </main>
 </div>
-
-<script>
-{
-const T={fr:{nWork:"Espace de travail",nCust:"Clients",nTick:"Tickets",agent:"Agent",sOff:"Hors ligne",sAv:"Disponible",sBr:"Pause",sTech:"Problème technique",ready:"Prêt à appeler",live:"Appel en cours",newCall:"Nouvel appel",endA:"Terminer (répondu)",endM:"Sans réponse",telNote:"Le bouton ouvre le composeur du téléphone. Si rien ne s'ouvre, composez le numéro affiché.",today:"Aujourd'hui",handled:"Traités",missed:"Manqués",avg:"Durée moy.",breaks:"Mes pauses du jour",recent:"Mes appels récents",add:"Ajouter",name:"Nom",phone:"Téléphone",subject:"Objet",kReq:"Demande",kComp:"Réclamation",ans:"Répondu",mis:"Manqué",noCalls:"Aucun appel aujourd'hui.",noBr:"Aucune pause pour l'instant.",noCu:"Aucun client.",noTi:"Aucun ticket.",call:"Appeler",del:"Supprimer",open:"Ouvert",done:"Clos",inProg:"en cours"},
-ar:{nWork:"مساحة العمل",nCust:"العملاء",nTick:"التذاكر",agent:"موظف",sOff:"غير متصل",sAv:"متاح",sBr:"استراحة",sTech:"مشكلة تقنية",ready:"جاهز للاتصال",live:"مكالمة جارية",newCall:"مكالمة جديدة",endA:"إنهاء (تم الرد)",endM:"لم يتم الرد",telNote:"الزر يفتح لوحة الاتصال في الهاتف. إن لم تُفتح، اتصل بالرقم الظاهر.",today:"اليوم",handled:"المعالَجة",missed:"الفائتة",avg:"متوسط المدة",breaks:"استراحاتي اليوم",recent:"مكالماتي الأخيرة",add:"إضافة",name:"الاسم",phone:"الهاتف",subject:"الموضوع",kReq:"طلب",kComp:"شكوى",ans:"تم الرد",mis:"فائتة",noCalls:"لا مكالمات اليوم.",noBr:"لا استراحات بعد.",noCu:"لا يوجد عملاء.",noTi:"لا توجد تذاكر.",call:"اتصال",del:"حذف",open:"مفتوحة",done:"مغلقة",inProg:"جارية"}};
-const K="minicc-v1";
-const day=()=>{const d=new Date();return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()};
-let S={lang:"fr",status:"off",calls:[],breaks:[],cust:[],tick:[]};
-try{const j=JSON.parse(localStorage.getItem(K)||"null");if(j)S=Object.assign(S,j)}catch(e){}
-const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
-const $=id=>document.getElementById(id);
-const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const t=k=>T[S.lang][k]||k;
-const pad=n=>String(n).padStart(2,"0");
-const mmss=s=>pad(Math.floor(s/60))+":"+pad(Math.floor(s%60));
-const hms=s=>pad(Math.floor(s/3600))+":"+mmss(s%3600);
-const hm=ms=>{const d=new Date(ms);return pad(d.getHours())+":"+pad(d.getMinutes())};
-const clean=v=>String(v).replace(/[^\d+]/g,"");
-const tel=n=>{n=clean(n);return "tel:"+(n.startsWith("+")?n:(n.length===8?"+222"+n:n))};
-let live=null,tick=null;
-
-function lang(){
-  document.documentElement.lang=S.lang;document.documentElement.dir=S.lang==="ar"?"rtl":"ltr";
-  document.querySelectorAll("[data-t]").forEach(e=>e.textContent=t(e.dataset.t));
-  document.querySelectorAll("[data-p]").forEach(e=>e.placeholder=t(e.dataset.p));
-  $("lang").textContent=S.lang==="ar"?"FR":"ع";
-  $("cLbl").textContent=live?t("live"):t("ready");
-  render();
-}
-function status(){
-  const c={off:"#9a8b83",av:"#1f9d55",br:"#f2a31b",tech:"#d64545"}[S.status];
-  $("sDot").style.background=c;$("status").value=S.status;
-  $("sTxt").textContent=t({off:"sOff",av:"sAv",br:"sBr",tech:"sTech"}[S.status]);
-}
-function render(){
-  const d=day(),cs=S.calls.filter(c=>c.day===d),a=cs.filter(c=>c.ok);
-  $("kH").textContent=a.length;$("kM").textContent=cs.length-a.length;
-  $("kA").textContent=mmss(a.length?a.reduce((s,c)=>s+c.dur,0)/a.length:0);
-  $("callList").innerHTML=cs.length?cs.slice().reverse().slice(0,15).map(c=>`<li><span class="num">${esc(c.num)}</span><span class="tag ${c.ok?"a":"m"}">${c.ok?t("ans"):t("mis")} · <span class="num">${hm(c.at)} · ${mmss(c.dur)}</span></span></li>`).join(""):`<li class="empty">${t("noCalls")}</li>`;
-  const bs=S.breaks.filter(b=>b.day===d),now=Date.now();
-  const tot=bs.reduce((s,b)=>s+((b.end||now)-b.start)/1000,0);
-  $("brTot").textContent=hms(tot)+" / 02:00:00";
-  $("brList").innerHTML=bs.length?bs.map(b=>`<li><span>${t(b.kind==="tech"?"sTech":"sBr")}</span><span class="num">${hm(b.start)} · ${b.end?mmss((b.end-b.start)/1000):t("inProg")}</span></li>`).join(""):`<li class="empty">${t("noBr")}</li>`;
-  $("custList").innerHTML=S.cust.length?S.cust.map((c,i)=>`<li><span><b>${esc(c.n)}</b><br><span class="num note">${esc(c.p)}</span></span><span class="row"><button class="del" data-call="${esc(c.p)}">${t("call")}</button><button class="del" data-dc="${i}">${t("del")}</button></span></li>`).join(""):`<li class="empty">${t("noCu")}</li>`;
-  $("tickList").innerHTML=S.tick.length?S.tick.slice().reverse().map(x=>{const i=S.tick.indexOf(x);return `<li><span><b>${esc(x.s)}</b><br><span class="note">${t(x.k==="c"?"kComp":"kReq")} · <span class="num">${esc(x.p)} · ${hm(x.at)}</span></span></span><button class="del" data-tg="${i}">${x.done?t("done"):t("open")}</button></li>`}).join(""):`<li class="empty">${t("noTi")}</li>`;
-}
-function setStatus(v){
-  const now=Date.now(),open=S.breaks.find(b=>!b.end);
-  if(open)open.end=now;
-  if(v==="br"||v==="tech")S.breaks.push({day:day(),kind:v,start:now});
-  S.status=v;save();status();render();
-}
-function startCall(n){
-  n=clean(n)||"20200107";
-  if(live)return;
-  live={num:n,at:Date.now()};
-  $("cLink").textContent=n;$("cLink").href=tel(n);
-  $("cIdle").hidden=true;$("cLive").hidden=false;$("cLbl").textContent=t("live");
-  if(S.status!=="av")setStatus("av");
-  tick=setInterval(()=>$("timer").textContent=mmss((Date.now()-live.at)/1000),500);
-  try{location.href=tel(n)}catch(e){}
-}
-function endCall(ok){
-  if(!live)return;
-  clearInterval(tick);
-  S.calls.push({day:day(),num:live.num,at:live.at,ok,dur:ok?Math.round((Date.now()-live.at)/1000):0});
-  live=null;save();
-  $("timer").textContent="00:00";$("cIdle").hidden=false;$("cLive").hidden=true;$("cLbl").textContent=t("ready");
-  render();
-}
-document.querySelectorAll(".nav").forEach(b=>b.onclick=()=>{
-  document.querySelectorAll(".nav").forEach(x=>x.classList.toggle("on",x===b));
-  ["work","cust","tick"].forEach(v=>$("v-"+v).hidden=v!==b.dataset.v);
-  $("title").dataset.t=b.dataset.v==="work"?"nWork":b.dataset.v==="cust"?"nCust":"nTick";
-  $("title").textContent=t($("title").dataset.t);
-});
-$("status").onchange=e=>setStatus(e.target.value);
-$("lang").onclick=()=>{S.lang=S.lang==="ar"?"fr":"ar";save();lang();status()};
-$("dial").oninput=e=>{const n=clean(e.target.value);$("cLink").textContent=n||"20200107";$("cLink").href=tel(n||"20200107")};
-$("newCall").onclick=()=>startCall($("dial").value);
-$("endA").onclick=()=>endCall(true);
-$("endM").onclick=()=>endCall(false);
-$("fCust").onsubmit=e=>{e.preventDefault();S.cust.push({n:$("cuN").value.trim(),p:clean($("cuP").value)});e.target.reset();save();render()};
-$("fTick").onsubmit=e=>{e.preventDefault();S.tick.push({s:$("tiS").value.trim(),p:clean($("tiP").value),k:$("tiK").value,at:Date.now(),done:false});e.target.reset();save();render()};
-document.addEventListener("click",e=>{
-  const c=e.target.closest("[data-call]"),d=e.target.closest("[data-dc]"),g=e.target.closest("[data-tg]");
-  if(c){document.querySelector('.nav[data-v="work"]').click();$("dial").value=c.dataset.call;startCall(c.dataset.call)}
-  if(d){S.cust.splice(+d.dataset.dc,1);save();render()}
-  if(g){const x=S.tick[+g.dataset.tg];x.done=!x.done;save();render()}
-});
-setInterval(()=>{if(S.breaks.some(b=>!b.end))render()},1000);
-lang();status();
-}
-</script>
+<div id="modal"></div>
+<audio id="remote" autoplay></audio>
+<script src="app.js"></script>
 </body>
 </html>
