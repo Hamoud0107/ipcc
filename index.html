@@ -46,8 +46,8 @@
       <div class="ah"><h3 id="authTitle" data-t="signIn">Sign in</h3><span class="lg"><button type="button" data-l="en">EN</button><button type="button" data-l="fr">FR</button><button type="button" data-l="ar">ع</button></span></div>
       <p class="note" id="setupNote" hidden data-t="setupNote">First use: create the administrator account. You will add employees after signing in.</p>
       <label id="lName" hidden><span data-t="fullName">Full name</span><input name="name" autocomplete="name"></label>
-      <label><span data-t="username">Username</span><input name="username" required autocomplete="username" autocapitalize="none" spellcheck="false"></label>
-      <label><span data-t="password">Password</span><input name="password" type="password" required autocomplete="current-password"></label>
+      <label><span data-t="username">Username</span><input name="username" required autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false"></label>
+      <label><span data-t="password">Password</span><span style="position:relative;display:block"><input name="password" type="password" required autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false" style="width:100%;padding-inline-end:52px"><button type="button" id="pwEye" aria-label="Show password" style="position:absolute;inset-inline-end:4px;top:4px;height:38px;width:44px;border:0;background:none;font-size:18px">👁</button></span></label>
       <div class="err" id="authErr" role="alert"></div>
       <button class="go" id="authGo" data-t="signIn">Sign in</button>
       <div class="demo" id="demoNote" hidden data-t="demoLogin">Demo mode: accounts are kept in this browser only. Do not use real company passwords.</div>
